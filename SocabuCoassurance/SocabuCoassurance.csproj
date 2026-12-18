@@ -7,6 +7,9 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Références SAP B1 SDK : adapter le chemin à l'installation (DI API / UI API 64 bits) -->
     <Reference Include="SAPbobsCOM">
       <HintPath>C:\Program Files\SAP\SAP Business One DI API\DI API 150\SAPbobsCOM.dll</HintPath>

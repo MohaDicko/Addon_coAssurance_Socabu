@@ -17,6 +17,7 @@ namespace Socabu.Coassurance
 
                 var company = DiConnection.FromUiApplication(app);
                 new MetadataSetup(company, app).Run();
+                new Data.AccountingRulesSeeder(company).SeedIfEmpty();
 
                 var handler = new EventHandlers(app, company);
                 handler.Register();

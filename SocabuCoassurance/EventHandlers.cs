@@ -1,57 +1,347 @@
+using System;
+using System.Globalization;
 using SAPbobsCOM;
 using SAPbouiCOM;
+using Socabu.Coassurance.Models;
+using Socabu.Coassurance.Services;
+using Socabu.Coassurance.UI;
 
 namespace Socabu.Coassurance
 {
     internal class EventHandlers
     {
-        private readonly SAPbouiCOM.Application _app;
-        private readonly CoassuranceService _svc;
+        private readonly Application _app;
+        private readonly Company _co;
+        private readonly CoassuranceOrchestrator _orchestrator;
+        private readonly ConventionService _convSvc;
+        private readonly DocumentContextReader _reader;
 
-        public EventHandlers(SAPbouiCOM.Application app, Company co)
+        public EventHandlers(Application app, Company co)
         {
-            _app = app; _svc = new CoassuranceService(co);
+            _app = app;
+            _co = co;
+            _orchestrator = new CoassuranceOrchestrator(co);
+            _convSvc = new ConventionService(co);
+            _reader = new DocumentContextReader(co);
         }
 
         public void Register()
         {
-            _app.FormDataEvent += OnFormData;
+            _app.ItemEvent += OnItemEvent;
             _app.AppEvent += OnAppEvent;
         }
 
         private void OnAppEvent(BoAppEventTypes t)
         {
-            if (t == BoAppEventTypes.aet_ShutDown || t == BoAppEventTypes.aet_CompanyChanged || t == BoAppEventTypes.aet_ServerTerminition)
+            if (t == BoAppEventTypes.aet_ShutDown ||
+                t == BoAppEventTypes.aet_CompanyChanged ||
+                t == BoAppEventTypes.aet_ServerTerminition)
+            {
                 System.Windows.Forms.Application.Exit();
+            }
         }
 
-        // Commande client (139) : contrôle des quotes-parts à la mise à jour.
-        // Facture client (133) : reprise du lien coassurance depuis la commande de base.
-        private void OnFormData(ref BusinessObjectInfo info, out bool bubble)
+        private void OnItemEvent(string formUID, ref ItemEvent pVal, out bool bubble)
         {
             bubble = true;
-            if (info.BeforeAction || !info.ActionSuccess) return;
-            if (info.EventType != BoEventTypes.et_FORM_DATA_ADD) return;
-
-            if (info.Type == "17") // ORDR : message d'information si coassurance sans quotes-parts valides
+            try
             {
-                var shares = _svc.GetShares(KeyOf(info));
-                var form = _app.Forms.Item(info.FormUID);
-                var flag = ((EditText)form.Items.Item("U_SOC_COASS").Specific).String;
-                if (flag == "Y")
+                if (pVal.FormTypeEx == UiConfig.FormOrdr)
+                    HandleOrdrEvents(formUID, ref pVal, out bubble);
+                else if (pVal.FormTypeEx == UiConfig.FormClaimEstimations)
+                    HandleClaimEvents(formUID, ref pVal, out bubble);
+                else if (pVal.FormTypeEx == UiConfig.FormEmissionPeriodique)
+                    HandleEmissionEvents(formUID, ref pVal, out bubble);
+                else if (pVal.FormTypeEx == UiConfig.FormConvention)
+                    HandleConventionEvents(formUID, ref pVal, out bubble);
+            }
+            catch (Exception ex)
+            {
+                bubble = false;
+                _app.StatusBar.SetText("Coassurance : " + ex.Message,
+                    BoMessageTime.bmt_Long, BoStatusBarMessageType.smt_Error);
+            }
+        }
+
+        private void HandleOrdrEvents(string formUID, ref ItemEvent pVal, out bool bubble)
+        {
+            bubble = true;
+            if (pVal.EventType != BoEventTypes.et_ITEM_PRESSED || !pVal.BeforeAction) return;
+            if (pVal.ItemUID != UiConfig.BtnOrdrFinalize) return;
+
+            var form = _app.Forms.Item(formUID);
+            int docEntry = GetIntFromDataSource(form, "ORDR", "DocEntry");
+            if (docEntry <= 0)
+            {
+                ShowError("Veuillez enregistrer l'ORDR avant de cliquer sur Finalize.");
+                bubble = false;
+                return;
+            }
+
+            var ctx = _reader.ReadFromOrdr(docEntry);
+            if (ctx == null) return; // Affaire en coassurance = NON
+
+            string err = _orchestrator.Execute(ctx);
+            if (err != null)
+            {
+                ShowError(err);
+                bubble = false;
+                return;
+            }
+
+            _app.StatusBar.SetText("Écritures de coassurance générées avec succès.",
+                BoMessageTime.bmt_Short, BoStatusBarMessageType.smt_Success);
+        }
+
+        private void HandleClaimEvents(string formUID, ref ItemEvent pVal, out bool bubble)
+        {
+            bubble = true;
+            var form = _app.Forms.Item(formUID);
+
+            // Alimentation automatique des 3 champs coassurance lors de la saisie du N° Police
+            if (pVal.EventType == BoEventTypes.et_VALIDATE && !pVal.BeforeAction && pVal.ItemUID == UiConfig.TxtClaimPolice)
+            {
+                string police = ((EditText)form.Items.Item(UiConfig.TxtClaimPolice).Specific).Value;
+                var info = _reader.LookupCoassFromPolice(police);
+                SetFormField(form, UiConfig.UdfCoass, info.CoassFlag);
+                SetFormField(form, UiConfig.UdfType, info.TypeCoass);
+                SetFormField(form, UiConfig.UdfConv, info.ConvDocEntry > 0 ? info.ConvDocEntry.ToString() : string.Empty);
+                return;
+            }
+
+            // Déclencheur Finalize Invoice sur la ligne d'estimation sélectionnée
+            if (pVal.EventType == BoEventTypes.et_ITEM_PRESSED && pVal.BeforeAction && pVal.ItemUID == UiConfig.BtnClaimFinalizeInv)
+            {
+                var matrix = (Matrix)form.Items.Item(UiConfig.MatrixClaimEstim).Specific;
+                int selRow = matrix.GetNextSelectedRow(0, BoOrderType.ot_RowOrder);
+                if (selRow <= 0)
                 {
-                    string err = _svc.Validate(shares);
-                    if (err != null)
-                        _app.StatusBar.SetText("Coassurance : " + err, BoMessageTime.bmt_Medium, BoStatusBarMessageType.smt_Warning);
+                    ShowError("Veuillez sélectionner une ligne d'estimation avant de lancer Finalize Invoice.");
+                    bubble = false;
+                    return;
+                }
+
+                string status = ((EditText)matrix.Columns.Item(UiConfig.ColClaimStatus).Cells.Item(selRow).Specific).Value;
+                if (!status.StartsWith("Post", StringComparison.OrdinalIgnoreCase))
+                {
+                    ShowError("La ligne d'estimation doit obligatoirement être Postée avant la finalisation.");
+                    bubble = false;
+                    return;
+                }
+
+                string police = ((EditText)form.Items.Item(UiConfig.TxtClaimPolice).Specific).Value;
+                var ordrInfo = _reader.LookupCoassFromPolice(police);
+                if (!string.Equals(ordrInfo.CoassFlag, "OUI", StringComparison.OrdinalIgnoreCase))
+                    return;
+
+                string codeEstim = ((EditText)matrix.Columns.Item(UiConfig.ColClaimCodeEstim).Cells.Item(selRow).Specific).Value;
+                double mntEstim = ParseDouble(((EditText)matrix.Columns.Item(UiConfig.ColClaimMontant).Cells.Item(selRow).Specific).Value);
+                int claimDocEntry = GetIntFromDataSource(form, "OSCL", "callID");
+                string customerCode = GetStringFromDataSource(form, "OSCL", "customer");
+
+                var ctx = new CoassuranceDocumentContext
+                {
+                    SourceType = SourceDocumentType.OSCL,
+                    DocEntry = claimDocEntry,
+                    DocNum = claimDocEntry.ToString(),
+                    LineNum = selRow,
+                    BaseOrdrDocEntry = ordrInfo.OrdrDocEntry,
+                    NumPolice = police,
+                    CardCodeSouscripteur = customerCode,
+                    TypeCoassurance = string.Equals(ordrInfo.TypeCoass, "Cédée", StringComparison.OrdinalIgnoreCase)
+                        ? CoassuranceType.Cedee
+                        : CoassuranceType.Acceptee,
+                    ConventionDocEntry = ordrInfo.ConvDocEntry,
+                    TypeOperation = "Invoice",
+                    MontantEstimation = mntEstim
+                };
+                ctx.Lines.Add(new DocumentLineContext
+                {
+                    LineNum = selRow,
+                    CodeEstimation = codeEstim,
+                    MontantEstimation = mntEstim
+                });
+
+                string err = _orchestrator.Execute(ctx);
+                if (err != null)
+                {
+                    ShowError(err);
+                    bubble = false;
+                    return;
+                }
+
+                _app.StatusBar.SetText("Écritures de coassurance sinistre générées avec succès.",
+                    BoMessageTime.bmt_Short, BoStatusBarMessageType.smt_Success);
+            }
+        }
+
+        private void HandleEmissionEvents(string formUID, ref ItemEvent pVal, out bool bubble)
+        {
+            bubble = true;
+            if (pVal.EventType != BoEventTypes.et_ITEM_PRESSED || pVal.BeforeAction) return;
+
+            bool isGen = pVal.ItemUID == UiConfig.BtnEmissionGen;
+            bool isAnnul = pVal.ItemUID == UiConfig.BtnEmissionAnnul;
+            if (!isGen && !isAnnul) return;
+
+            var form = _app.Forms.Item(formUID);
+            int docEntry = GetIntFromDataSource(form, "OINV", "DocEntry");
+            int baseOrdr = GetIntFromDataSource(form, "OINV", UiConfig.UdfOrder);
+            if (docEntry <= 0 || baseOrdr <= 0) return;
+
+            var baseCtx = _reader.ReadFromOrdr(baseOrdr);
+            if (baseCtx == null) return; // Affaire en coassurance = NON
+
+            baseCtx.SourceType = SourceDocumentType.EMISSION;
+            baseCtx.DocEntry = docEntry;
+            string invDocNum = GetStringFromDataSource(form, "OINV", "DocNum");
+            if (!string.IsNullOrWhiteSpace(invDocNum))
+                baseCtx.DocNum = invDocNum;
+            double invTotal = ParseDouble(GetStringFromDataSource(form, "OINV", "DocTotal"));
+            if (invTotal > 0)
+                baseCtx.PrimeTotale = invTotal;
+            baseCtx.Serie = "FAC-LFH";
+            baseCtx.IsCancellation = isAnnul;
+
+            string err = _orchestrator.Execute(baseCtx);
+            if (err != null)
+            {
+                ShowError(err);
+                bubble = false;
+                return;
+            }
+
+            _app.StatusBar.SetText(isAnnul
+                ? "Écritures d'annulation coassurance générées avec succès."
+                : "Écritures coassurance émission périodique générées avec succès.",
+                BoMessageTime.bmt_Short, BoStatusBarMessageType.smt_Success);
+        }
+
+        private void HandleConventionEvents(string formUID, ref ItemEvent pVal, out bool bubble)
+        {
+            bubble = true;
+            var form = _app.Forms.Item(formUID);
+
+            // Confirmation à la fermeture si modifications non enregistrées
+            if (pVal.EventType == BoEventTypes.et_ITEM_PRESSED && pVal.BeforeAction && pVal.ItemUID == UiConfig.BtnSapCancelClose)
+            {
+                if (form.Mode == BoFormMode.fm_ADD_MODE || form.Mode == BoFormMode.fm_UPDATE_MODE)
+                {
+                    int choice = _app.MessageBox(
+                        "Des modifications n'ont pas été enregistrées. Voulez-vous quitter sans enregistrer ?",
+                        2, "Oui", "Non");
+                    if (choice != 1) bubble = false;
+                }
+                return;
+            }
+
+            // Validation C01–C08 au clic sur Créer / Mettre à jour
+            if (pVal.EventType == BoEventTypes.et_ITEM_PRESSED && pVal.BeforeAction && pVal.ItemUID == UiConfig.BtnSapOkAdd)
+            {
+                if (form.Mode != BoFormMode.fm_ADD_MODE && form.Mode != BoFormMode.fm_UPDATE_MODE)
+                    return;
+
+                var conv = ReadConventionFromForm(form);
+                string err = CoassuranceCalculator.ValidateConvention(conv);
+                if (err == null && !_convSvc.IsCodeConventionUnique(conv.CodeConvention, conv.DocEntry))
+                    err = "C01 : Ce Code Convention existe déjà.";
+
+                if (err != null)
+                {
+                    ShowError(err);
+                    bubble = false;
                 }
             }
         }
 
-        private static int KeyOf(BusinessObjectInfo info)
+        private static ConventionHeader ReadConventionFromForm(Form form)
         {
-            var doc = new System.Xml.XmlDocument();
-            doc.LoadXml(info.ObjectKey);
-            return int.Parse(doc.SelectSingleNode("//DocEntry").InnerText);
+            var dsH = form.DataSources.DBDataSources.Item("@SOC_CONV");
+            var dsL = form.DataSources.DBDataSources.Item("@SOC_CONV_L");
+
+            int.TryParse(dsH.GetValue("DocEntry", 0), out int docEntry);
+            double qpComp = ParseDouble(dsH.GetValue("U_QP_COMP", 0));
+            double tauxAper = ParseDouble(dsH.GetValue("U_TAUX_APER", 0));
+
+            var conv = new ConventionHeader
+            {
+                DocEntry = docEntry,
+                CodeConvention = dsH.GetValue("U_CODE_CONV", 0)?.Trim(),
+                NomConvention = dsH.GetValue("U_NOM_CONV", 0)?.Trim(),
+                QuotePartCompagnie = qpComp,
+                IsSocabuAperitrice = string.Equals(dsH.GetValue("U_APERITRICE", 0)?.Trim(), "OUI", StringComparison.OrdinalIgnoreCase),
+                TauxAperition = tauxAper,
+                Statut = dsH.GetValue("U_STATUT", 0)?.Trim(),
+                NumPolice = dsH.GetValue("U_NUM_POLICE", 0)?.Trim()
+            };
+
+            for (int i = 0; i < dsL.Size; i++)
+            {
+                string code = dsL.GetValue("U_CODE_COASS", i)?.Trim();
+                if (string.IsNullOrWhiteSpace(code)) continue;
+                double qpLine = ParseDouble(dsL.GetValue("U_QP_COASS", i));
+                conv.Lines.Add(new ConventionLine
+                {
+                    CodeCoassureur = code,
+                    Compagnie = dsL.GetValue("U_COMPAGNIE", i)?.Trim(),
+                    IsAperitrice = string.Equals(dsL.GetValue("U_APERITRICE", i)?.Trim(), "OUI", StringComparison.OrdinalIgnoreCase),
+                    QuotePartCoassureur = qpLine
+                });
+            }
+
+            return conv;
+        }
+
+        private static int GetIntFromDataSource(Form form, string table, string field)
+        {
+            try
+            {
+                string val = form.DataSources.DBDataSources.Item(table).GetValue(field, 0);
+                return int.TryParse(val, out int res) ? res : 0;
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        private static string GetStringFromDataSource(Form form, string table, string field)
+        {
+            try
+            {
+                return form.DataSources.DBDataSources.Item(table).GetValue(field, 0)?.Trim();
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static double ParseDouble(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return 0.0;
+            string normalized = raw.Trim().Replace(',', '.');
+            return double.TryParse(normalized, NumberStyles.Any, CultureInfo.InvariantCulture, out double val)
+                ? val
+                : 0.0;
+        }
+
+        private static void SetFormField(Form form, string itemUid, string value)
+        {
+            try
+            {
+                ((EditText)form.Items.Item(itemUid).Specific).Value = value ?? string.Empty;
+            }
+            catch
+            {
+                // Champ non présent sur le formulaire actif
+            }
+        }
+
+        private void ShowError(string message)
+        {
+            _app.StatusBar.SetText(message, BoMessageTime.bmt_Long, BoStatusBarMessageType.smt_Error);
+            _app.MessageBox(message, 1, "OK");
         }
     }
 }
