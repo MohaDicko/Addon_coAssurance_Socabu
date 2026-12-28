@@ -173,5 +173,32 @@ namespace SocabuCoassurance.Tests
             Assert.Single(res.CoassureurShares);
             Assert.Equal(2000.0, res.CoassureurShares[0].Sinistre);
         }
+
+        [Fact]
+        public void ValidateDocument_ReturnsError_WhenBeforeDateDebut()
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: true);
+            conv.DateDebut = new DateTime(2026, 2, 1);
+            var ctx = BuildValidOrdrContext(CoassuranceType.Cedee);
+            ctx.DocDate = new DateTime(2026, 1, 15);
+
+            string err = CoassuranceCalculator.ValidateDocumentBeforeCalculation(ctx, conv);
+            Assert.NotNull(err);
+            Assert.StartsWith("C04", err);
+        }
+
+        [Fact]
+        public void ValidateDocument_ReturnsError_WhenAfterDateFin()
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: true);
+            conv.DateDebut = new DateTime(2026, 1, 1);
+            conv.DateFin = new DateTime(2026, 12, 31);
+            var ctx = BuildValidOrdrContext(CoassuranceType.Cedee);
+            ctx.DocDate = new DateTime(2027, 1, 5);
+
+            string err = CoassuranceCalculator.ValidateDocumentBeforeCalculation(ctx, conv);
+            Assert.NotNull(err);
+            Assert.StartsWith("C04", err);
+        }
     }
 }

@@ -51,6 +51,10 @@ namespace Socabu.Coassurance.Services
                 return "C03/C04 : Une Convention valide doit être sélectionnée.";
             if (!conv.IsActive)
                 return "C04 : La Convention sélectionnée n'est pas active.";
+            if (conv.DateDebut.HasValue && ctx.DocDate.Date < conv.DateDebut.Value.Date)
+                return $"C04 : La Convention n'est pas encore valide à la date du document ({ctx.DocDate:dd/MM/yyyy} < {conv.DateDebut:dd/MM/yyyy}).";
+            if (conv.DateFin.HasValue && ctx.DocDate.Date > conv.DateFin.Value.Date)
+                return $"C04 : La Convention est expirée à la date du document ({ctx.DocDate:dd/MM/yyyy} > {conv.DateFin:dd/MM/yyyy}).";
 
             string convErr = ValidateConvention(conv);
             if (convErr != null)

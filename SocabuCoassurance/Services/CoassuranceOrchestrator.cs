@@ -69,6 +69,7 @@ namespace Socabu.Coassurance.Services
                 }
 
                 var entries = _acctEngine.GenerateAllEntries(ctx, conv, calc);
+                _convSvc.UpdateFromCalculation(ctx, conv, calc);
                 string srcTag = ctx.SourceType.ToString() + (ctx.IsCancellation ? "_ANNUL" : string.Empty);
 
                 foreach (var (rule, transId) in entries)

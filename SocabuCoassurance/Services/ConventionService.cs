@@ -121,6 +121,98 @@ namespace Socabu.Coassurance.Services
             return SqlHelper.ExecuteScalar<int>(_co, sql, 0) == 0;
         }
 
+        /// <summary>
+        /// Met à jour les totaux et les détails calculés sur la Convention (@SOC_CONV / @SOC_CONV_L)
+        /// après exécution d'un calcul de coassurance.
+        /// </summary>
+        public void UpdateFromCalculation(
+            CoassuranceDocumentContext ctx,
+            ConventionHeader conv,
+            CoassuranceCalculationResult calc)
+        {
+            if (ctx == null || conv == null || calc == null || conv.DocEntry <= 0) return;
+
+            var compSvc = _co.GetCompanyService();
+            var genSvc = compSvc.GetGeneralService("SOC_CONV");
+            try
+            {
+                var p = (GeneralDataParams)genSvc.GetDataInterface(GeneralServiceDataInterfaces.gsGeneralDataParams);
+                p.SetProperty("DocEntry", conv.DocEntry);
+                var data = genSvc.GetByParams(p);
+
+                double sign = ctx.IsCancellation ? -1.0 : 1.0;
+
+                if (!string.IsNullOrWhiteSpace(ctx.NumPolice))
+                    data.SetProperty("U_NUM_POLICE", ctx.NumPolice.Trim());
+
+                if (ctx.SourceType == SourceDocumentType.OSCL)
+                {
+                    double curSin = ToDouble(data.GetProperty("U_MNT_SIN_SOC"));
+                    data.SetProperty("U_MNT_SIN_SOC", CoassuranceCalculator.Round(curSin + sign * calc.SinistreSocabu));
+                }
+                else
+                {
+                    double aperSoc = conv.IsSocabuAperitrice
+                        ? calc.TotalCommissionAperitionSocabu
+                        : calc.TotalFraisAperitionSocabu;
+
+                    double curPrime = ToDouble(data.GetProperty("U_MNT_PRIME_SOC"));
+                    double curAper = ToDouble(data.GetProperty("U_MNT_APER_SOC"));
+                    double curComm = ToDouble(data.GetProperty("U_COMM_INT_SOC"));
+
+                    data.SetProperty("U_MNT_PRIME_SOC", CoassuranceCalculator.Round(curPrime + sign * calc.PrimeSocabu));
+                    data.SetProperty("U_MNT_APER_SOC", CoassuranceCalculator.Round(curAper + sign * aperSoc));
+                    data.SetProperty("U_COMM_INT_SOC", CoassuranceCalculator.Round(curComm + sign * calc.CommissionIntermediaireSocabu));
+                }
+
+                var children = data.Child("SOC_CONV_L");
+                for (int i = 0; i < children.Count; i++)
+                {
+                    var row = children.Item(i);
+                    string code = Convert.ToString(row.GetProperty("U_CODE_COASS"))?.Trim();
+                    if (string.IsNullOrWhiteSpace(code)) continue;
+
+                    var share = calc.CoassureurShares.Find(s =>
+                        string.Equals(s.CodeCoassureur?.Trim(), code, StringComparison.OrdinalIgnoreCase));
+                    if (share == null) continue;
+
+                    if (!string.IsNullOrWhiteSpace(ctx.Serie))
+                        row.SetProperty("U_SERIE", ctx.Serie.Trim());
+                    row.SetProperty("U_ID_CONTRAT", ctx.DocEntry.ToString());
+                    if (!string.IsNullOrWhiteSpace(ctx.NumPolice))
+                        row.SetProperty("U_NUM_POLICE", ctx.NumPolice.Trim());
+
+                    if (ctx.SourceType == SourceDocumentType.OSCL)
+                    {
+                        row.SetProperty("U_SIN_SOC", CoassuranceCalculator.Round(ToDouble(row.GetProperty("U_SIN_SOC")) + sign * calc.SinistreSocabu));
+                        row.SetProperty("U_SIN_COASS", CoassuranceCalculator.Round(ToDouble(row.GetProperty("U_SIN_COASS")) + sign * share.Sinistre));
+                    }
+                    else
+                    {
+                        row.SetProperty("U_PRIME_SOC", CoassuranceCalculator.Round(ToDouble(row.GetProperty("U_PRIME_SOC")) + sign * calc.PrimeSocabu));
+                        row.SetProperty("U_PRIME_COASS", CoassuranceCalculator.Round(ToDouble(row.GetProperty("U_PRIME_COASS")) + sign * share.Prime));
+                        row.SetProperty("U_COMM_APER", CoassuranceCalculator.Round(ToDouble(row.GetProperty("U_COMM_APER")) + sign * share.CommissionAperition));
+                        row.SetProperty("U_FRAIS_APER", CoassuranceCalculator.Round(ToDouble(row.GetProperty("U_FRAIS_APER")) + sign * share.FraisAperition));
+                        row.SetProperty("U_COMM_INT_SOC", CoassuranceCalculator.Round(ToDouble(row.GetProperty("U_COMM_INT_SOC")) + sign * calc.CommissionIntermediaireSocabu));
+                        row.SetProperty("U_COMM_INT_COASS", CoassuranceCalculator.Round(ToDouble(row.GetProperty("U_COMM_INT_COASS")) + sign * share.CommissionIntermediaire));
+                    }
+                }
+
+                genSvc.Update(data);
+            }
+            finally
+            {
+                Marshal.ReleaseComObject(genSvc);
+                Marshal.ReleaseComObject(compSvc);
+            }
+        }
+
+        private static double ToDouble(object value)
+        {
+            if (value == null || value == DBNull.Value) return 0.0;
+            return Convert.ToDouble(value);
+        }
+
         private static DateTime? ToNullableDate(object value)
         {
             if (value == null || value == DBNull.Value) return null;

@@ -66,10 +66,28 @@ namespace Socabu.Coassurance
         private void HandleOrdrEvents(string formUID, ref ItemEvent pVal, out bool bubble)
         {
             bubble = true;
+            var form = _app.Forms.Item(formUID);
+
+            // Auto-alimentation du Type de coassurance (Cédée / Acceptée) lors du choix de la Convention
+            if ((pVal.EventType == BoEventTypes.et_VALIDATE || pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST)
+                && !pVal.BeforeAction && pVal.ItemUID == UiConfig.UdfConv)
+            {
+                int convDocEntry = GetIntFromDataSource(form, "ORDR", UiConfig.UdfConv);
+                if (convDocEntry > 0)
+                {
+                    var conv = _convSvc.GetByDocEntry(convDocEntry);
+                    if (conv != null)
+                    {
+                        SetDataSourceField(form, "ORDR", UiConfig.UdfCoass, "OUI");
+                        SetDataSourceField(form, "ORDR", UiConfig.UdfType, conv.IsSocabuAperitrice ? "Cédée" : "Acceptée");
+                    }
+                }
+                return;
+            }
+
             if (pVal.EventType != BoEventTypes.et_ITEM_PRESSED || !pVal.BeforeAction) return;
             if (pVal.ItemUID != UiConfig.BtnOrdrFinalize) return;
 
-            var form = _app.Forms.Item(formUID);
             int docEntry = GetIntFromDataSource(form, "ORDR", "DocEntry");
             if (docEntry <= 0)
             {
@@ -222,6 +240,23 @@ namespace Socabu.Coassurance
             bubble = true;
             var form = _app.Forms.Item(formUID);
 
+            // Auto-remplissage du nom de compagnie (OCRD.CardName) lors de la saisie du Code Coassureur
+            if ((pVal.EventType == BoEventTypes.et_VALIDATE || pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST)
+                && !pVal.BeforeAction && pVal.ColUID == "U_CODE_COASS" && pVal.Row > 0)
+            {
+                var matrix = (Matrix)form.Items.Item(pVal.ItemUID).Specific;
+                string code = ((EditText)matrix.Columns.Item("U_CODE_COASS").Cells.Item(pVal.Row).Specific).Value?.Trim();
+                if (!string.IsNullOrWhiteSpace(code))
+                {
+                    string cardName = _convSvc.GetBusinessPartnerName(code);
+                    if (!string.IsNullOrWhiteSpace(cardName))
+                    {
+                        ((EditText)matrix.Columns.Item("U_COMPAGNIE").Cells.Item(pVal.Row).Specific).Value = cardName;
+                    }
+                }
+                return;
+            }
+
             // Confirmation à la fermeture si modifications non enregistrées
             if (pVal.EventType == BoEventTypes.et_ITEM_PRESSED && pVal.BeforeAction && pVal.ItemUID == UiConfig.BtnSapCancelClose)
             {
@@ -324,6 +359,19 @@ namespace Socabu.Coassurance
             return double.TryParse(normalized, NumberStyles.Any, CultureInfo.InvariantCulture, out double val)
                 ? val
                 : 0.0;
+        }
+
+        private static void SetDataSourceField(Form form, string table, string field, string value)
+        {
+            try
+            {
+                form.DataSources.DBDataSources.Item(table).SetValue(field, 0, value ?? string.Empty);
+            }
+            catch
+            {
+                // Ignorer si la source de données n'est pas exposée sur ce formulaire
+            }
+            SetFormField(form, field, value);
         }
 
         private static void SetFormField(Form form, string itemUid, string value)
