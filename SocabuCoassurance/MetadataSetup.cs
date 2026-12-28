@@ -21,10 +21,13 @@ namespace Socabu.Coassurance
             _app = app;
         }
 
+        private HashSet<string> _existingFields;
+
         public void Run()
         {
             using (DiagnosticLogger.Measure("MetadataSetup", "Run()", 3000))
             {
+                _existingFields = LoadExistingFields();
                 SetupConventionMetadata();
                 SetupAccountingRulesMetadata();
                 SetupTraceabilityTable();
@@ -158,11 +161,13 @@ namespace Socabu.Coassurance
                 t.TableName = name;
                 t.TableDescription = desc;
                 t.TableType = type;
-                Check(t.Add());
+                Check(t.Add(), $"AddTable({name})");
             }
             finally
             {
                 Marshal.ReleaseComObject(t);
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
             }
         }
 
@@ -180,6 +185,7 @@ namespace Socabu.Coassurance
         {
             if (FieldExists(table, name)) return;
             var f = (UserFieldsMD)_co.GetBusinessObject(BoObjectTypes.oUserFields);
+            ValidValuesMD vv = null;
             try
             {
                 f.TableName = table;
@@ -195,20 +201,25 @@ namespace Socabu.Coassurance
                     f.LinkedUDO = linkedUdo;
                 if (validValues != null)
                 {
+                    vv = f.ValidValues;
                     foreach (var v in validValues)
                     {
-                        f.ValidValues.Value = v;
-                        f.ValidValues.Description = v;
-                        f.ValidValues.Add();
+                        vv.Value = v;
+                        vv.Description = v;
+                        vv.Add();
                     }
                 }
                 if (defaultValue != null)
                     f.DefaultValue = defaultValue;
-                Check(f.Add());
+                Check(f.Add(), $"AddField({table}.{name})");
+                _existingFields?.Add($"{table}|{name}".ToUpperInvariant());
             }
             finally
             {
+                if (vv != null) Marshal.ReleaseComObject(vv);
                 Marshal.ReleaseComObject(f);
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
             }
         }
 
@@ -242,24 +253,55 @@ namespace Socabu.Coassurance
                     udo.FindColumns.Add();
                 }
 
-                Check(udo.Add());
+                Check(udo.Add(), $"RegisterUdo({code})");
             }
             finally
             {
                 Marshal.ReleaseComObject(udo);
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
             }
+        }
+
+        private HashSet<string> LoadExistingFields()
+        {
+            var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var rs = SqlHelper.Query(_co, "SELECT \"TableID\", \"AliasID\" FROM \"CUFD\"");
+            try
+            {
+                while (!rs.EoF)
+                {
+                    string t = Convert.ToString(rs.Fields.Item("TableID").Value)?.Trim();
+                    string a = Convert.ToString(rs.Fields.Item("AliasID").Value)?.Trim();
+                    if (!string.IsNullOrEmpty(t) && !string.IsNullOrEmpty(a))
+                        set.Add($"{t}|{a}".ToUpperInvariant());
+                    rs.MoveNext();
+                }
+            }
+            finally
+            {
+                Marshal.ReleaseComObject(rs);
+            }
+            return set;
         }
 
         private bool FieldExists(string table, string name)
         {
+            if (_existingFields != null)
+                return _existingFields.Contains($"{table}|{name}".ToUpperInvariant());
             string sql = $"SELECT 1 FROM CUFD WHERE \"TableID\"='{SqlHelper.Escape(table)}' AND \"AliasID\"='{SqlHelper.Escape(name)}'";
             return SqlHelper.ExecuteScalar<int>(_co, sql, 0) == 1;
         }
 
-        private void Check(int rc)
+        private void Check(int rc, string context = null)
         {
             if (rc != 0 && rc != -2035 && rc != -1120)
-                throw new Exception(_co.GetLastErrorDescription());
+            {
+                int errCode = _co.GetLastErrorCode();
+                string errDesc = _co.GetLastErrorDescription();
+                DiagnosticLogger.Error("MetadataSetup", $"Échec {context} : rc={rc}, SAPCode={errCode}, Desc={errDesc}");
+                throw new Exception(errDesc);
+            }
         }
     }
 }
