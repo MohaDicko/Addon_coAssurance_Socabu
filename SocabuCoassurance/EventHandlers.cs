@@ -2,6 +2,8 @@ using System;
 using System.Globalization;
 using SAPbobsCOM;
 using SAPbouiCOM;
+using Company = SAPbobsCOM.Company;
+using Application = SAPbouiCOM.Application;
 using Socabu.Coassurance.Models;
 using Socabu.Coassurance.Services;
 using Socabu.Coassurance.UI;
