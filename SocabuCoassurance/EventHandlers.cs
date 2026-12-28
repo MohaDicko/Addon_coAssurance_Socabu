@@ -59,9 +59,9 @@ namespace Socabu.Coassurance
                                      pVal.EventType == BoEventTypes.et_VALIDATE ||
                                      pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST;
 
-                using (isActionEvent
-                    ? DiagnosticLogger.Measure("EventHandlers", $"ItemEvent Form={pVal.FormTypeEx} Event={pVal.EventType} Item={pVal.ItemUID} Col={pVal.ColUID} Before={pVal.BeforeAction}", 800)
-                    : null)
+                if (!isActionEvent) return;
+
+                using (DiagnosticLogger.Measure("EventHandlers", $"ItemEvent Form={pVal.FormTypeEx} Event={pVal.EventType} Item={pVal.ItemUID} Col={pVal.ColUID} Before={pVal.BeforeAction}", 800))
                 {
                     if (pVal.FormTypeEx == UiConfig.FormOrdr)
                         HandleOrdrEvents(formUID, ref pVal, out bubble);
@@ -85,12 +85,13 @@ namespace Socabu.Coassurance
         private void HandleOrdrEvents(string formUID, ref ItemEvent pVal, out bool bubble)
         {
             bubble = true;
-            var form = _app.Forms.Item(formUID);
 
             // Auto-alimentation du Type de coassurance (Cédée / Acceptée) lors du choix de la Convention
             if ((pVal.EventType == BoEventTypes.et_VALIDATE || pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST)
                 && !pVal.BeforeAction && pVal.ItemUID == UiConfig.UdfConv)
             {
+                var form = TryGetForm(formUID);
+                if (form == null) return;
                 int convDocEntry = GetIntFromDataSource(form, "ORDR", UiConfig.UdfConv);
                 if (convDocEntry > 0)
                 {
@@ -107,7 +108,9 @@ namespace Socabu.Coassurance
             if (pVal.EventType != BoEventTypes.et_ITEM_PRESSED || !pVal.BeforeAction) return;
             if (pVal.ItemUID != UiConfig.BtnOrdrFinalize) return;
 
-            int docEntry = GetIntFromDataSource(form, "ORDR", "DocEntry");
+            var ordrForm = TryGetForm(formUID);
+            if (ordrForm == null) return;
+            int docEntry = GetIntFromDataSource(ordrForm, "ORDR", "DocEntry");
             if (docEntry <= 0)
             {
                 ShowError("Veuillez enregistrer l'ORDR avant de cliquer sur Finalize.");
@@ -133,11 +136,12 @@ namespace Socabu.Coassurance
         private void HandleClaimEvents(string formUID, ref ItemEvent pVal, out bool bubble)
         {
             bubble = true;
-            var form = _app.Forms.Item(formUID);
 
             // Alimentation automatique des 3 champs coassurance lors de la saisie du N° Police
             if (pVal.EventType == BoEventTypes.et_VALIDATE && !pVal.BeforeAction && pVal.ItemUID == UiConfig.TxtClaimPolice)
             {
+                var form = TryGetForm(formUID);
+                if (form == null) return;
                 string police = ((EditText)form.Items.Item(UiConfig.TxtClaimPolice).Specific).Value;
                 var info = _reader.LookupCoassFromPolice(police);
                 SetFormField(form, UiConfig.UdfCoass, info.CoassFlag);
@@ -149,6 +153,8 @@ namespace Socabu.Coassurance
             // Déclencheur Finalize Invoice sur la ligne d'estimation sélectionnée
             if (pVal.EventType == BoEventTypes.et_ITEM_PRESSED && pVal.BeforeAction && pVal.ItemUID == UiConfig.BtnClaimFinalizeInv)
             {
+                var form = TryGetForm(formUID);
+                if (form == null) return;
                 var matrix = (Matrix)form.Items.Item(UiConfig.MatrixClaimEstim).Specific;
                 int selRow = matrix.GetNextSelectedRow(0, BoOrderType.ot_RowOrder);
                 if (selRow <= 0)
@@ -257,12 +263,13 @@ namespace Socabu.Coassurance
         private void HandleConventionEvents(string formUID, ref ItemEvent pVal, out bool bubble)
         {
             bubble = true;
-            var form = _app.Forms.Item(formUID);
 
             // Auto-remplissage du nom de compagnie (OCRD.CardName) lors de la saisie du Code Coassureur
             if ((pVal.EventType == BoEventTypes.et_VALIDATE || pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST)
                 && !pVal.BeforeAction && pVal.ColUID == "U_CODE_COASS" && pVal.Row > 0)
             {
+                var form = TryGetForm(formUID);
+                if (form == null) return;
                 var matrix = (Matrix)form.Items.Item(pVal.ItemUID).Specific;
                 string code = ((EditText)matrix.Columns.Item("U_CODE_COASS").Cells.Item(pVal.Row).Specific).Value?.Trim();
                 if (!string.IsNullOrWhiteSpace(code))
@@ -279,7 +286,8 @@ namespace Socabu.Coassurance
             // Confirmation à la fermeture si modifications non enregistrées
             if (pVal.EventType == BoEventTypes.et_ITEM_PRESSED && pVal.BeforeAction && pVal.ItemUID == UiConfig.BtnSapCancelClose)
             {
-                if (form.Mode == BoFormMode.fm_ADD_MODE || form.Mode == BoFormMode.fm_UPDATE_MODE)
+                var form = TryGetForm(formUID);
+                if (form != null && (form.Mode == BoFormMode.fm_ADD_MODE || form.Mode == BoFormMode.fm_UPDATE_MODE))
                 {
                     int choice = _app.MessageBox(
                         "Des modifications n'ont pas été enregistrées. Voulez-vous quitter sans enregistrer ?",
@@ -292,7 +300,8 @@ namespace Socabu.Coassurance
             // Validation C01–C08 au clic sur Créer / Mettre à jour
             if (pVal.EventType == BoEventTypes.et_ITEM_PRESSED && pVal.BeforeAction && pVal.ItemUID == UiConfig.BtnSapOkAdd)
             {
-                if (form.Mode != BoFormMode.fm_ADD_MODE && form.Mode != BoFormMode.fm_UPDATE_MODE)
+                var form = TryGetForm(formUID);
+                if (form == null || (form.Mode != BoFormMode.fm_ADD_MODE && form.Mode != BoFormMode.fm_UPDATE_MODE))
                     return;
 
                 var conv = ReadConventionFromForm(form);
@@ -344,6 +353,18 @@ namespace Socabu.Coassurance
             }
 
             return conv;
+        }
+
+        private SAPbouiCOM.Form TryGetForm(string formUID)
+        {
+            try
+            {
+                return _app.Forms.Item(formUID);
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         private static int GetIntFromDataSource(Form form, string table, string field)
