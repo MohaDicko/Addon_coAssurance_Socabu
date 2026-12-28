@@ -60,10 +60,19 @@ namespace Socabu.Coassurance.Services
             CoassuranceCalculationResult calc)
         {
             var rule = LoadActiveRule(ruleType, isAperitrice);
-            if (rule == null || rule.Lines.Count == 0) return 0;
+            if (rule == null || rule.Lines.Count == 0)
+            {
+                DiagnosticLogger.Warn("AccountingEngine", $"Aucune règle active trouvée pour TypeRegle={ruleType}, Aperitrice={isAperitrice}");
+                return 0;
+            }
 
             var jeLines = BuildJournalLines(rule, ctx, conv, calc);
-            if (jeLines.Count == 0) return 0;
+            if (jeLines.Count == 0)
+            {
+                DiagnosticLogger.Warn("AccountingEngine",
+                    $"0 ligne d'écriture générée pour {ruleType} (Apér={isAperitrice}) | Serie={ctx.Serie}, TypeAff={ctx.TypeAffaire}, Freq={ctx.Frequence}, Contrat={ctx.TypeContrat}, Op={ctx.TypeOperation}, Annul={ctx.IsCancellation}, LignesDoc={ctx.Lines?.Count ?? 0}");
+                return 0;
+            }
 
             double totalDebit = CoassuranceCalculator.Round(jeLines.Sum(l => l.Debit));
             double totalCredit = CoassuranceCalculator.Round(jeLines.Sum(l => l.Credit));
@@ -287,38 +296,47 @@ namespace Socabu.Coassurance.Services
 
         private int PostJournalEntry(AccountingRuleHeader rule, CoassuranceDocumentContext ctx, List<JeLineSpec> lines)
         {
-            var je = (JournalEntries)_co.GetBusinessObject(BoObjectTypes.oJournalEntries);
-            try
+            using (DiagnosticLogger.Measure("AccountingEngine", $"PostJournalEntry({rule.TypeRegle}, {lines.Count} lignes)", 500))
             {
-                je.ReferenceDate = ctx.DocDate;
-                je.TaxDate = ctx.DocDate;
-                je.DueDate = ctx.DocDate;
-                je.Memo = $"{rule.Description} - {ctx.Serie}".Trim();
-                if (!string.IsNullOrWhiteSpace(ctx.NumPolice))
-                    je.Reference = ctx.NumPolice;
-                je.Reference2 = string.IsNullOrWhiteSpace(ctx.DocNum) ? ctx.DocEntry.ToString() : ctx.DocNum;
-
-                for (int i = 0; i < lines.Count; i++)
+                var je = (JournalEntries)_co.GetBusinessObject(BoObjectTypes.oJournalEntries);
+                try
                 {
-                    if (i > 0) je.Lines.Add();
-                    var l = lines[i];
-                    if (l.IsAccount)
-                        je.Lines.AccountCode = l.Code;
-                    else
-                        je.Lines.ShortName = l.Code;
+                    je.ReferenceDate = ctx.DocDate;
+                    je.TaxDate = ctx.DocDate;
+                    je.DueDate = ctx.DocDate;
+                    je.Memo = $"{rule.Description} - {ctx.Serie}".Trim();
+                    if (!string.IsNullOrWhiteSpace(ctx.NumPolice))
+                        je.Reference = ctx.NumPolice;
+                    je.Reference2 = string.IsNullOrWhiteSpace(ctx.DocNum) ? ctx.DocEntry.ToString() : ctx.DocNum;
 
-                    if (l.Debit > 0) je.Lines.Debit = l.Debit;
-                    if (l.Credit > 0) je.Lines.Credit = l.Credit;
+                    for (int i = 0; i < lines.Count; i++)
+                    {
+                        if (i > 0) je.Lines.Add();
+                        var l = lines[i];
+                        if (l.IsAccount)
+                            je.Lines.AccountCode = l.Code;
+                        else
+                            je.Lines.ShortName = l.Code;
+
+                        if (l.Debit > 0) je.Lines.Debit = l.Debit;
+                        if (l.Credit > 0) je.Lines.Credit = l.Credit;
+                    }
+
+                    if (je.Add() != 0)
+                    {
+                        string sapErr = _co.GetLastErrorDescription();
+                        DiagnosticLogger.Error("AccountingEngine", $"Échec je.Add() ({rule.TypeRegle}) : {_co.GetLastErrorCode()} - {sapErr}");
+                        throw new Exception($"Erreur création EJ ({rule.TypeRegle}) : {sapErr}");
+                    }
+
+                    int transId = int.Parse(_co.GetNewObjectKey());
+                    DiagnosticLogger.Info("AccountingEngine", $"EJ créée : TransId={transId}, Règle={rule.TypeRegle}, Lignes={lines.Count}");
+                    return transId;
                 }
-
-                if (je.Add() != 0)
-                    throw new Exception($"Erreur création EJ ({rule.TypeRegle}) : {_co.GetLastErrorDescription()}");
-
-                return int.Parse(_co.GetNewObjectKey());
-            }
-            finally
-            {
-                Marshal.ReleaseComObject(je);
+                finally
+                {
+                    Marshal.ReleaseComObject(je);
+                }
             }
         }
 

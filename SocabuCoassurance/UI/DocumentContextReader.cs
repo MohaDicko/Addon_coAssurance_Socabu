@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using SAPbobsCOM;
 using Socabu.Coassurance.Data;
 using Socabu.Coassurance.Models;
+using Socabu.Coassurance.Services;
 
 namespace Socabu.Coassurance.UI
 {
@@ -23,7 +24,11 @@ namespace Socabu.Coassurance.UI
             var doc = (Documents)_co.GetBusinessObject(BoObjectTypes.oOrders);
             try
             {
-                if (!doc.GetByKey(docEntry)) return null;
+                if (!doc.GetByKey(docEntry))
+                {
+                    DiagnosticLogger.Warn("DocumentContextReader", $"ORDR DocEntry={docEntry} introuvable.");
+                    return null;
+                }
 
                 string coassFlag = Convert.ToString(doc.UserFields.Fields.Item(UiConfig.UdfCoass).Value);
                 if (!string.Equals(coassFlag, "OUI", StringComparison.OrdinalIgnoreCase))
@@ -135,8 +140,9 @@ namespace Socabu.Coassurance.UI
             {
                 return fields.Item(name).Value;
             }
-            catch
+            catch (Exception ex)
             {
+                DiagnosticLogger.Warn("DocumentContextReader", $"Champ UDF '{name}' introuvable ou illisible : {ex.Message}");
                 return null;
             }
         }

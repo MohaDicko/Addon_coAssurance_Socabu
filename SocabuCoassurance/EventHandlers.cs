@@ -46,18 +46,35 @@ namespace Socabu.Coassurance
             bubble = true;
             try
             {
-                if (pVal.FormTypeEx == UiConfig.FormOrdr)
-                    HandleOrdrEvents(formUID, ref pVal, out bubble);
-                else if (pVal.FormTypeEx == UiConfig.FormClaimEstimations)
-                    HandleClaimEvents(formUID, ref pVal, out bubble);
-                else if (pVal.FormTypeEx == UiConfig.FormEmissionPeriodique)
-                    HandleEmissionEvents(formUID, ref pVal, out bubble);
-                else if (pVal.FormTypeEx == UiConfig.FormConvention)
-                    HandleConventionEvents(formUID, ref pVal, out bubble);
+                bool isTrackedForm = pVal.FormTypeEx == UiConfig.FormOrdr ||
+                                     pVal.FormTypeEx == UiConfig.FormClaimEstimations ||
+                                     pVal.FormTypeEx == UiConfig.FormEmissionPeriodique ||
+                                     pVal.FormTypeEx == UiConfig.FormConvention;
+
+                if (!isTrackedForm) return;
+
+                bool isActionEvent = pVal.EventType == BoEventTypes.et_ITEM_PRESSED ||
+                                     pVal.EventType == BoEventTypes.et_VALIDATE ||
+                                     pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST;
+
+                using (isActionEvent
+                    ? DiagnosticLogger.Measure("EventHandlers", $"ItemEvent Form={pVal.FormTypeEx} Event={pVal.EventType} Item={pVal.ItemUID} Col={pVal.ColUID} Before={pVal.BeforeAction}", 800)
+                    : null)
+                {
+                    if (pVal.FormTypeEx == UiConfig.FormOrdr)
+                        HandleOrdrEvents(formUID, ref pVal, out bubble);
+                    else if (pVal.FormTypeEx == UiConfig.FormClaimEstimations)
+                        HandleClaimEvents(formUID, ref pVal, out bubble);
+                    else if (pVal.FormTypeEx == UiConfig.FormEmissionPeriodique)
+                        HandleEmissionEvents(formUID, ref pVal, out bubble);
+                    else if (pVal.FormTypeEx == UiConfig.FormConvention)
+                        HandleConventionEvents(formUID, ref pVal, out bubble);
+                }
             }
             catch (Exception ex)
             {
                 bubble = false;
+                DiagnosticLogger.Error("EventHandlers", $"Erreur OnItemEvent Form={pVal.FormTypeEx} Item={pVal.ItemUID} Event={pVal.EventType}", ex);
                 _app.StatusBar.SetText("Coassurance : " + ex.Message,
                     BoMessageTime.bmt_Long, BoStatusBarMessageType.smt_Error);
             }
@@ -380,14 +397,15 @@ namespace Socabu.Coassurance
             {
                 ((EditText)form.Items.Item(itemUid).Specific).Value = value ?? string.Empty;
             }
-            catch
+            catch (Exception ex)
             {
-                // Champ non présent sur le formulaire actif
+                DiagnosticLogger.Warn("EventHandlers", $"Champ UI '{itemUid}' absent/non modifiable sur Form '{form.TypeEx}' : {ex.Message}");
             }
         }
 
         private void ShowError(string message)
         {
+            DiagnosticLogger.Warn("EventHandlers", $"Message erreur affiché à l'utilisateur : {message}");
             _app.StatusBar.SetText(message, BoMessageTime.bmt_Long, BoStatusBarMessageType.smt_Error);
             _app.MessageBox(message, 1, "OK");
         }

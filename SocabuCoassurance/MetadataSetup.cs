@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using SAPbobsCOM;
 using Socabu.Coassurance.Data;
+using Socabu.Coassurance.Services;
 
 namespace Socabu.Coassurance
 {
@@ -22,10 +23,13 @@ namespace Socabu.Coassurance
 
         public void Run()
         {
-            SetupConventionMetadata();
-            SetupAccountingRulesMetadata();
-            SetupTraceabilityTable();
-            SetupStandardDocumentFields();
+            using (DiagnosticLogger.Measure("MetadataSetup", "Run()", 3000))
+            {
+                SetupConventionMetadata();
+                SetupAccountingRulesMetadata();
+                SetupTraceabilityTable();
+                SetupStandardDocumentFields();
+            }
         }
 
         private void SetupConventionMetadata()
