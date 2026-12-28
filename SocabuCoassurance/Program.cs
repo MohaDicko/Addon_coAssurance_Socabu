@@ -15,8 +15,14 @@ namespace Socabu.Coassurance
                 DiagnosticLogger.Info("Program", "=== Démarrage Add-on Coassurance Socabu ===");
 
                 var sboGuiApi = new SboGuiApi();
+                string connStr = args.Length > 0
+                    ? args[0]
+                    : Environment.GetEnvironmentVariable("SAPBO_CONNECTION");
+                if (string.IsNullOrWhiteSpace(connStr))
+                    connStr = "0030002C0030002C00530041005000420044005F00440061007400650076002C0050004C006F006D0056004900490056";
+
                 using (DiagnosticLogger.Measure("Program", "SboGuiApi.Connect", 2000))
-                    sboGuiApi.Connect(args.Length > 0 ? args[0] : Environment.GetEnvironmentVariable("SAPBO_CONNECTION"));
+                    sboGuiApi.Connect(connStr);
 
                 SAPbouiCOM.Application app = sboGuiApi.GetApplication(-1);
 
