@@ -1,0 +1,1289 @@
+﻿00:00:04 [Abib Baya] Non au fait,
+         ici tu dois lier la table de la
+00:00:08 [Abib Baya] Convention là au fait,
+         c'est-à-dire là voilà, oui,
+00:00:10 [Mohamed Dicko] La table de la formation.
+00:00:12 [Abib Baya] là où tu fais les calculs,
+         là où on met les inputs, les trucs-là.
+00:00:17 [Abib Baya] Non,
+         cette table-là doit être liée dans ce
+00:00:20 [Abib Baya] champ-là.
+00:00:22 [Mohamed Dicko] En cherchant la chambre de convention de
+         coassurance.
+00:00:25 [Abib Baya] Voilà.
+00:00:26 [Mohamed Dicko] Ok, OK, OK, OK.
+00:00:30 [Mohamed Dicko] OK, non continue.
+00:00:33 [Abib Baya] D'accord.
+00:00:37 [Abib Baya] Je pense que ici c'est les 3 à créer à
+         faire en coassurance de coassurance
+00:00:44 [Abib Baya] convention de coassurance, voilà,
+         ça c'est bon.
+00:00:50 [Abib Baya] Ça c'est bon, voilà,
+         on disait que tu vas arriver ceux qui
+00:00:53 [Abib Baya] sont en bas là,
+         les produits produits souscrits.
+00:01:00 [Mohamed Dicko] Ah, finalement, moi je les avais.
+00:01:03 [Abib Baya] Oui, oui.
+00:01:04 [Mohamed Dicko] Ok, OK.
+00:01:06 [Mohamed Dicko] Ok.
+00:01:07 [Abib Baya] Oui.
+00:01:08 [Mohamed Dicko] Comme tu m'avais dit que tu allais les
+         enlever, on garde ça intact, OK ?
+00:01:11 [Abib Baya] Non non non,
+         ça c'est à faire en coassurance type de
+00:01:15 [Abib Baya] coassurance convention.
+         Là je parle des autres là type voilà
+00:01:18 [Mohamed Dicko] Lequel ?
+00:01:18 [Abib Baya] produit souscrit,
+         voilà produit souscrit là où tu as les.
+00:01:23 [Mohamed Dicko] Produit souscrit, type d'affaire.
+00:01:23 [Abib Baya] Voilà pour les souscrire type d'affaire,
+         voilà type d'intermédiaire,
+00:01:30 [Mohamed Dicko] Ça.
+00:01:30 [Abib Baya] groupe ou individuel, voilà, c'est ça.
+00:01:33 [Mohamed Dicko] En même, en même le direñ, oui.
+00:01:36 [Abib Baya] Périodicité démissionnaire, non, non, non,
+         non, non, non.
+00:01:36 [Mohamed Dicko] Périodicité, émission, ça on laisse.
+00:01:40 [Abib Baya] Non, non te laissa.
+00:01:41 [Mohamed Dicko] Savalez, OK, c'est un mal de travail.
+00:01:43 [Abib Baya] Je.
+00:01:46 [Abib Baya] C'est ça.
+00:01:50 [Abib Baya] Yannick.
+00:01:52 [Abib Baya] Attends,
+         est-ce que je pense qu'on doit avoir ça
+00:01:54 [Abib Baya] en Russie ?
+00:01:56 [Mohamed Dicko] Attends, on vérifie rapidement.
+00:01:58 [Abib Baya] Périodicité, voilà, on vérifie rapidement.
+00:02:04 [Mohamed Dicko] Apparemment on dirait tu les as mis dans
+         le cahier des charges là,
+00:02:08 [Mohamed Dicko] et en même temps tu les as créé aussi sur
+         c'est ce qui fait le doublon.
+00:02:13 [Abib Baya] Oui oui, au fait, lors des explications,
+         peut-être que c'est un peu mal expliqué.
+00:02:19 [Abib Baya] Il y avait déjà des chiens qui sont déjà
+         sur B One.
+00:02:25 [Abib Baya] Bon je l'ai gardé parce que on a besoin
+         de ces trucs-là dans les paramétrages-là
+00:02:30 [Abib Baya] par exemple quand je disais dans les
+         cahiers de charge,
+00:02:31 [Mohamed Dicko] Ajá, ajá.
+00:02:33 [Abib Baya] il y a certains trucs-là qui ont besoin
+         de ces chants-là raison pour laquelle je
+00:02:38 [Abib Baya] l'ai gardé quoi ?
+00:02:39 [Mohamed Dicko] OK, OK, OK, OK.
+00:02:42 [Abib Baya] Il.
+00:02:44 [Abib Baya] Enfin tu vois,
+         y a cette partie aussi en haut,
+00:02:48 [Abib Baya] tu vois que l'émission des primes donc tu
+         vois ce qui est en bas aussi,
+00:02:52 [Mohamed Dicko] Périodicité de paiement des primes.
+00:02:54 [Abib Baya] c'est juste en haut.
+         Voilà démission des primes jusqu'en haut.
+00:02:58 [Mohamed Dicko] Émission de prime OKOKOK,
+         donc on enlève celui d'en bas.
+00:03:04 [Mohamed Dicko] C'est un chant déroulant.
+00:03:07 [Abib Baya] Oui, oui.
+00:03:08 [Mohamed Dicko] Ok, OK, OK.
+00:03:11 [Mohamed Dicko] Donc c'est tout ce qui a les vieux pour
+         ici.
+00:03:14 [Abib Baya] Voilà.
+00:03:17 [Mohamed Dicko] Ok.
+00:03:22 [Mohamed Dicko] Non compris, continue.
+00:03:24 [Abib Baya] D'accord ?
+00:03:31 [Abib Baya] Je pense que c'est bon ici pour le moment.
+00:03:42 [Abib Baya] Ouais, c'est bon.
+00:03:48 [Mohamed Dicko] Non *** que t'es ici.
+00:03:51 [Abib Baya] OK.
+00:04:00 [Abib Baya] Bon.
+00:04:09 [Mohamed Dicko] Ça affiche l'erreur,
+         une erreur rouge en bas.
+00:04:16 [Abib Baya] Ok.
+00:04:18 [Mohamed Dicko] Et capture ça.
+00:04:20 [Abib Baya] D'accord.
+00:04:31 [Mohamed Dicko] OK.
+00:04:46 [Abib Baya] Ok, pas d'un truc-là module encore.
+00:04:58 [Mohamed Dicko] Module.
+00:05:05 [Abib Baya] Dans Life encore.
+00:05:13 [Abib Baya] Cette fois-ci.
+00:05:19 [Abib Baya] Climb management.
+00:05:24 [Abib Baya] Ok.
+00:05:29 [Abib Baya] D'accord.
+00:05:36 [Mohamed Dicko] Une 2nde,
+         je capte ça aussi à l'air reparti.
+00:05:41 [Mohamed Dicko] Ok.
+00:05:47 [Abib Baya] Tu peux défiler en bas aussi, on va voir.
+00:06:27 [Abib Baya] Ok.
+00:06:31 [Abib Baya] De faire un consulat.
+         OK super maintenant moi je vais,
+00:06:36 [Abib Baya] je vais supprimer ce que moi je vais
+         faire quoi ? Tu vois,
+00:06:41 [Abib Baya] tu vois un peu ceux qui sont en majuscule
+         là.
+00:06:46 [Abib Baya] C'est moi que la VF.
+00:06:48 [Mohamed Dicko] Ok, OK, OK.
+00:06:51 [Abib Baya] Je vais supprimer ça.
+00:06:52 [Mohamed Dicko] Si, la, si, la.
+00:06:55 [Abib Baya] Voilà, c'est ça, c'est ça, c'est ça.
+00:06:57 [Mohamed Dicko] Ok, OK,
+         comme ça on va garder ceux qui sont en
+00:07:02 [Mohamed Dicko] minuscules et qui proviennent de la.
+00:07:07 [Mohamed Dicko] OK, OK, OK.
+00:07:12 [Abib Baya] Ça donc maintenant la logique reste la
+         même,
+00:07:16 [Abib Baya] c'est-à-dire ici ici l'idée c'est quoi ?
+         C'est lorsque on appelle le numéro du
+00:07:23 [Abib Baya] contrat ici tu vois numéro de police là
+         ici non.
+00:07:30 [Mohamed Dicko] Número de police.
+00:07:32 [Abib Baya] Je regarde un peu à droite.
+00:07:40 [Mohamed Dicko] I sì.
+00:07:41 [Abib Baya] Voilà voilà, tu vois le numéro de police,
+         j'ai un peu en bas,
+00:07:45 [Abib Baya] un peu un peu tout petit, très bien.
+         Voilà au fait,
+00:07:46 [Mohamed Dicko] Ah, baby, baby, baby.
+00:07:49 [Abib Baya] l'idée c'est quoi à chaque fois qu'on
+         appelle le contrat ici ?
+00:07:54 [Abib Baya] Le numéro du contrat ici ?
+00:07:58 [Abib Baya] Voilà que ça c'était sur le RDR si
+         l'affaire l'affaire est en coassurance
+00:08:05 [Abib Baya] oui ou non,
+         c'est-à-dire les informations ici au fait.
+00:08:11 [Mohamed Dicko] Automatiquement.
+00:08:13 [Abib Baya] Automatiquement, c'est ça.
+00:08:14 [Mohamed Dicko] En fonction du numéro de police,
+         il vient remplir ici le.
+00:08:17 [Abib Baya] Voilà, c'est ça.
+00:08:18 [Mohamed Dicko] La différence, OKOKOKOKOKOK.
+00:08:23 [Abib Baya] A ver.
+00:08:24 [Mohamed Dicko] Ok.
+00:08:26 [Mohamed Dicko] A part ça la présentation, tout est bon.
+00:08:27 [Abib Baya] 60.
+00:08:29 [Abib Baya] Oui, l'AP, c'est bon.
+00:08:32 [Abib Baya] Se bua.
+00:08:34 [Mohamed Dicko] OK.
+00:08:39 [Abib Baya] Ok, OK, ici aussi.
+00:08:45 [Abib Baya] Oui, si, si, ser, ser, buen labor.
+00:08:57 [Abib Baya] Il faut faire une dernière, je vais voir.
+00:09:00 [Mohamed Dicko] De rien.
+00:09:02 [Abib Baya] Allez, seulement les flèches en haut,
+         là sur la barre des tâches.
+00:09:10 [Mohamed Dicko] En posant.
+00:09:13 [Abib Baya] Et un peu en non, non,
+         un un peu en dessous du modèle là.
+00:09:14 [Mohamed Dicko] Preference.
+00:09:21 [Abib Baya] Voilà, voilà les flèches, voilà,
+         faut cliquer, faut cliquer dessus.
+00:09:23 [Mohamed Dicko] Si.
+00:09:34 [Abib Baya] Ça va venir.
+00:09:37 [Abib Baya] Ya la información.
+00:09:42 [Abib Baya] Ok.
+00:09:46 [Abib Baya] Ok, OK, OK.
+00:09:51 [Abib Baya] D'accord, faut tirer vers la droite. Non,
+         non, pas là-bas. Maintenant viens sur,
+00:09:55 [Mohamed Dicko] Comme ça.
+00:09:57 [Mohamed Dicko] Les.
+00:09:58 [Abib Baya] viens sur le là où tu disais là où il y a
+         le numéro de police là.
+00:10:05 [Abib Baya] Voilà,
+         tu viens jusqu'en bas et puis tu tires
+00:10:09 [Abib Baya] vers la droite, tu vois la barre là oui.
+00:10:25 [Abib Baya] Ok, je vois, c'est bon, c'est bon d'abord.
+00:10:38 [Abib Baya] OK,
+         je pense que ici c'est le champs dont on
+00:10:41 [Abib Baya] a besoin.
+         Tous les chansons de la faire encore sur
+00:10:45 [Abib Baya] un ce type de coassurance convention de
+         coassurance. OK parce que c'est bon.
+00:10:53 [Mohamed Dicko] Merci.
+00:10:54 [Abib Baya] 12
+00:10:54 [Mohamed Dicko] Voilà.
+00:10:56 [Abib Baya] Essayer l'idée, c'est quoi ?
+00:11:01 [Abib Baya] Lorsque lorsqu'on poste une ligne sur
+         cette table-là.
+00:11:09 [Abib Baya] Voilà les compost.
+00:11:09 [Mohamed Dicko] Quelle table ici là ?
+00:11:12 [Abib Baya] Oui, oui.
+00:11:14 [Mohamed Dicko] Ok.
+00:11:14 [Abib Baya] Non, normalement c'est non, non, non,
+         normalement il doit avoir un truc là à
+00:11:21 [Abib Baya] côté qui s'appelle.
+00:11:25 [Mohamed Dicko] Ici, au niveau des entêtes.
+00:11:29 [Abib Baya] Solution généralité, voilà,
+         il doit avoir un truc là, voilà.
+00:11:29 [Mohamed Dicko] Eres marque activité de Yannick.
+00:11:36 [Mohamed Dicko] Clim estimate.
+00:11:39 [Mohamed Dicko] Ok, lui, il comporte quoi ?
+00:11:42 [Abib Baya] Voilà, il comporte la table,
+         il comporte une table au fait,
+00:11:46 [Abib Baya] donc c'est sur cette table-là on vient
+         renseigner les informations quand tu pars
+00:11:51 [Mohamed Dicko] OK.
+00:11:52 [Abib Baya] dans le cahier des charges,
+         là où tu as vu que j'ai mis estimé
+00:11:57 [Abib Baya] quelque chose comme ça là.
+00:11:59 [Abib Baya] Avec mon temps, ni l'information. Voilà,
+         tu vois non ?
+00:12:03 [Abib Baya] Donc lorsqu'on lorsqu'on saisit une
+         information sur cette table-là et puis on
+00:12:09 [Abib Baya] poste l'information.
+00:12:11 [Mohamed Dicko] Ajá.
+00:12:12 [Abib Baya] Donc au moment de au moment de finaliser
+         le formulaire là.
+00:12:20 [Abib Baya] C'est en ce moment que ça part déclencher
+         les calculs au niveau du de la convention
+00:12:26 [Abib Baya] quoi.
+00:12:28 [Mohamed Dicko] Ok.
+00:12:30 [Abib Baya] Et se passe, il y a compris.
+00:12:30 [Mohamed Dicko] Ok.
+00:12:32 [Mohamed Dicko] Si, je vois un peu.
+00:12:34 [Abib Baya] Ah, tu vois l'idée ? OK, d'accord.
+00:12:37 [Abib Baya] Normalement, je devrais te montrer ça là,
+         mais pourquoi l'option n'est pas affiché ?
+00:12:45 [Abib Baya] Va dans généralité de la voir généralité.
+00:12:53 [Mohamed Dicko] Je ne le dis.
+00:12:56 [Abib Baya] No jamba.
+00:13:01 [Abib Baya] Voilà, oui, attends,
+         faut défiler jusqu'en bas.
+00:13:08 [Abib Baya] c'est quoi à Druatla.
+00:13:09 [Mohamed Dicko] C'est un bon bon.
+00:13:11 [Abib Baya] Non, non, il sait que Ibrahim.
+00:13:11 [Mohamed Dicko] A OK, OK, OK, OK.
+00:13:13 [Abib Baya] Oui oui voilà, faut tirer jusqu'en bas.
+         Je vais voir si c'est pas encore là-bas.
+00:13:18 [Mohamed Dicko] Ah, voici Clément, tu mets.
+00:13:20 [Abib Baya] Voilà c'est ça même j'ai cherché on
+         clique dessus.
+00:13:28 [Mohamed Dicko] Sûrement,
+         c'est une erreur d'affichage en fait.
+00:13:30 [Abib Baya] Très bien, voilà, tu vois,
+         c'est très bien, c'est ça.
+00:13:32 [Mohamed Dicko] C'est un souci d'affichage.
+00:13:36 [Abib Baya] Je vous en.
+00:13:38 [Abib Baya] Voilà,
+         c'est cette table-là dont je te parle.
+00:13:42 [Mohamed Dicko] Donc elle est déjà là, elle est déjà là,
+         il fallait juste bien l'aligner,
+00:13:47 [Mohamed Dicko] ils en forment quoi.
+00:13:48 [Abib Baya] C'est ça, c'est ça.
+00:13:51 [Mohamed Dicko] Dans page.
+00:13:52 [Abib Baya] La table existe déjà. En fait,
+         tout ce qu'on avait dit c'est
+00:13:55 [Mohamed Dicko] Ajá, ajá.
+00:13:56 [Abib Baya] l'information,
+         l'information dont ils vont-ils vont
+00:13:59 [Mohamed Dicko] Ajá.
+00:13:59 [Abib Baya] mettre ici au niveau des tu vois montant
+         de la cotisation là.
+00:14:05 [Mohamed Dicko] Montant de la cotisation ? Oui, oui,
+         ici là.
+00:14:09 [Abib Baya] Voilà très bien,
+         c'est le montant du montant qui se trouve
+00:14:13 [Abib Baya] ici là c'est ce qu'on prend pour aller
+         faire les calculs dans la convention quoi.
+00:14:19 [Mohamed Dicko] OKOKOKOK.
+00:14:21 [Abib Baya] Voilà donc à chaque fois tu vas venir
+         vérifier sur cette table-là.
+00:14:25 [Abib Baya] Est-ce que la police comment on appelle
+         la ligne qui a été ajoutée là ?
+00:14:30 [Abib Baya] Est-ce que c'est posté ?
+00:14:32 [Abib Baya] Tu vois, non, tu vois,
+         poste à côté à droite.
+00:14:38 [Mohamed Dicko] Oui.
+00:14:56 [Mohamed Dicko] Ya.
+00:14:56 [Abib Baya] Cotisation pour aller faire les calculs.
+00:14:59 [Mohamed Dicko] OK,
+         faut toujours l'action poste pour que ça
+00:15:01 [Mohamed Dicko] soit prise en compte de l'autre côté.
+00:15:03 [Abib Baya] Voilà très bien donc quand,
+         c'est posté maintenant au moment où tu
+00:15:05 [Mohamed Dicko] Ok, OK, OK.
+00:15:10 [Abib Baya] vois en bas du posté,
+         là jusqu'à jusqu'à la dernière position,
+00:15:16 [Abib Baya] tu vois finalize.
+00:15:18 [Mohamed Dicko] Quien a la idea.
+00:15:21 [Abib Baya] Voilà très bien.
+         Donc si le montant a été posté et que la
+00:15:25 [Abib Baya] personne vient ici et puis clique sur
+         finalize là tu vas voir,
+00:15:30 [Abib Baya] il y a des options,
+         tu verras des options là-bas.
+00:15:45 [Abib Baya] Fal, si, bueno.
+00:15:48 [Abib Baya] Quand la personne clique sur un Voice,
+         là c'est en ce moment, voilà,
+00:15:53 [Abib Baya] c'est en ce moment,
+         toi tu pars faire les trucs-là,
+00:15:57 [Abib Baya] les calculs plus les écritures au journal
+         quoi.
+00:16:03 [Mohamed Dicko] Ok, OKOKOK.
+00:16:08 [Mohamed Dicko] Ok,
+         donc là il y a juste un souci de
+00:16:08 [Abib Baya] 100.
+00:16:10 [Mohamed Dicko] d'alignement.
+00:16:12 [Abib Baya] Voilà.
+00:16:13 [Mohamed Dicko] Les tables sont déjà là,
+         mais il faut juste les aligner avec les
+00:16:16 [Mohamed Dicko] autres.
+00:16:18 [Abib Baya] C'est ça, la table est là,
+         toutes les informations sont là au fait.
+00:16:24 [Abib Baya] Toutes les informations sont là.
+00:16:25 [Mohamed Dicko] Et même celui-là, là aussi,
+         c'est le même cas.
+00:16:29 [Mohamed Dicko] Yan
+00:16:30 [Abib Baya] Non, non,
+         tu n'as pas besoin de ce tableau
+00:16:33 [Abib Baya] d'amortissement. Il y a tout ça,
+         tout ça là. C'est comme si tu voyais,
+00:16:37 [Mohamed Dicko] Oui.
+00:16:37 [Abib Baya] tu vas,
+         tu vas même pas toucher aux informations
+00:16:41 [Abib Baya] ici,
+         c'est je dirais que c'est dans le code,
+00:16:44 [Abib Baya] seulement tu dois gérer les.
+00:16:47 [Abib Baya] Les règles de fonctionnement.
+00:16:48 [Mohamed Dicko] De gestion quoi, les règles de gestion ?
+00:16:50 [Abib Baya] De calculer, voilà de calculer.
+         Et puis la génération des écritures,
+00:16:55 [Abib Baya] c'est juste ça. Sinon sur cette table-là,
+         tu n'as rien à faire encore parce que
+00:16:57 [Mohamed Dicko] Oui.
+00:17:00 [Mohamed Dicko] Ok, OK.
+00:17:00 [Abib Baya] déjà tu as les champs qui sont déjà créés.
+         La table sur laquelle on récupère les
+00:17:06 [Abib Baya] informations-là sont déjà là.
+00:17:08 [Abib Baya] Fue a la.
+00:17:08 [Mohamed Dicko] J'ai parlé de leur affichage quoi,
+         tu vois ici par exemple,
+00:17:12 [Abib Baya] Non.
+00:17:12 [Mohamed Dicko] ou bien on laisse même ici carrément,
+         on les laisse ici.
+00:17:14 [Abib Baya] Très bien.
+00:17:17 [Abib Baya] Non, non, non, non, non, non, non, non.
+00:17:17 [Mohamed Dicko] Les 2.
+00:17:20 [Mohamed Dicko] Ok, OK, bon,
+         je pasé *** él les aline y si la.
+00:17:25 [Abib Baya] No scemo.
+00:17:27 [Mohamed Dicko] OK donc c'est bon pour clim a estimé et
+         puis tableau d'amortissement on le laisse
+00:17:31 [Abib Baya] Voilà, oui, oui, c'est bon, oui, oui.
+00:17:33 [Mohamed Dicko] ici OKOKOK donc là c'est juste les 3 que
+         tu as créé en majuscule là il faudrait
+00:17:40 [Mohamed Dicko] les lever de ton côté.
+00:17:41 [Abib Baya] Voilà, je vais, je vais agir ça en Elisa.
+00:17:43 [Mohamed Dicko] Et de l'autre côté aussi. Voilà voilà,
+         enlever aussi les autres 3 là.
+00:17:45 [Abib Baya] Wow.
+00:17:46 [Mohamed Dicko] Et moi de mon côté j'ai fait les
+         agissements et puis on se retrouve je
+00:17:48 [Abib Baya] C'est ça.
+00:17:51 [Mohamed Dicko] sais pas fin de journée ou demain matin,
+         ça dépend de toi.
+00:17:57 [Abib Baya] Je pense pas si demain, demain, demain,
+         demain c'est pas possible. Je compte.
+00:18:06 [Abib Baya] Je compte compte partir en congé demain.
+00:18:10 [Abib Baya] Parti de tema.
+00:18:11 [Mohamed Dicko] En congé, OKOK,
+         tout le monde est en train d'aller en
+00:18:13 [Abib Baya] Oui.
+00:18:14 [Abib Baya] Je vais aller,
+         je compte reprendre peut-être les lundis.
+00:18:15 [Mohamed Dicko] congé.
+00:18:21 [Mohamed Dicko] A lui, lendice, ça sera le combien?
+00:18:26 [Abib Baya] Est-ce que c'est pas les 2 ou bien les
+         comme ça ou les 4 ?
+00:18:30 [Mohamed Dicko] Ok OK OK OK OK.
+         En tout cas moi je vais faire le
+00:18:34 [Mohamed Dicko] nécessaire de mon côté parce que nous
+         demain normalement on a aussi un col quoi.
+00:18:40 [Abib Baya] Ok.
+00:18:40 [Mohamed Dicko] Par rapport aux avancements et tout ça là,
+         je vais faire le nécessaire de mon côté
+00:18:44 [Abib Baya] Oui.
+00:18:44 [Mohamed Dicko] parce que le ticket normalement c'est
+         aujourd'hui, ça expire.
+00:18:48 [Abib Baya] Ok.
+00:18:49 [Mohamed Dicko] Voilà donc je dirais quand même que c'est
+         en attente quoi de ta validation ton
+00:18:54 [Mohamed Dicko] retour tu vas valider.
+00:18:55 [Abib Baya] Voilà, tu peux, tu peux dire que voilà,
+         c'est en face des tests quoi.
+00:19:02 [Abib Baya] Parad, je conson.
+00:19:02 [Mohamed Dicko] Si OKOKOK donc tu m'envoies le fichier
+         Word, tu nettoies ce que tu as à nettoyer.
+00:19:09 [Mohamed Dicko] Moi je fais le nécessaire de mon côté.
+00:19:13 [Abib Baya] Voilà.
+00:19:15 [Abib Baya] Oh mais.
+00:19:15 [Mohamed Dicko] À ton retour, on va se reprendre.
+00:19:18 [Abib Baya] OK, mais le truc là,
+         la partie émission périodique,
+00:19:22 [Abib Baya] là tu as pu regarder ça.
+00:19:25 [Mohamed Dicko] Usa, usa.
+00:19:27 [Abib Baya] La partie dont je t'avais dit que ça
+         c'est avec là.
+00:19:32 [Mohamed Dicko] Le PowerPoint là.
+00:19:36 [Mohamed Dicko] Oui, oui, je peux, je peux le voir.
+         Il doit-il prendre des informations aussi
+00:19:41 [Mohamed Dicko] là-bas ? Non ? Ça doit être connecté à.
+00:19:44 [Abib Baya] Merci.
+00:19:45 [Abib Baya] Si ça.
+00:19:47 [Mohamed Dicko] Bon, j'ai pas pris contact avec.
+00:19:51 [Abib Baya] Ok, d'accord, voilà, déjà c'est ça.
+00:19:52 [Mohamed Dicko] Mais on le fera peut-être avant ton
+         retour, ou bien ou bien à ton retour,
+00:19:56 [Mohamed Dicko] même on pourra.
+00:19:58 [Abib Baya] Va.
+00:20:00 [Abib Baya] Déjà on va essayer de voilà ce qui est
+         déjà là.
+00:20:04 [Abib Baya] On va essayer de voir si tout ça là c'est
+         bon, si ça fonctionne bien. Voilà,
+00:20:11 [Abib Baya] maintenant on va terminer.
+00:20:12 [Mohamed Dicko] C'est l'intégration avec le truc, non,
+         y a aucun souci, on va faire ça.
+00:20:15 [Abib Baya] Voilà.
+00:20:16 [Abib Baya] 60
+00:20:16 [Mohamed Dicko] aucun souci, non merci.
+00:20:19 [Abib Baya] Ah OK, maintenant pour les autres,
+         pour les trucs là,
+00:20:20 [Mohamed Dicko] Non, OK.
+00:20:22 [Mohamed Dicko] Merci.
+00:20:25 [Abib Baya] comment je vais dire ça ?
+00:20:31 [Abib Baya] La table des les règles de
+         comptabilisation,
+00:20:34 [Abib Baya] là n'est-ce pas que tu as géré ça aussi ?
+00:20:35 [Mohamed Dicko] Je les ai déjà implémentés. Oui oui,
+         c'est déjà implémenté.
+00:20:38 [Mohamed Dicko] Moi je pensais même que tu pouvais faire
+         déjà le test aujourdhui,
+00:20:41 [Mohamed Dicko] comme y a des champs enlevés,
+         y a des petits trucs à réajuster.
+00:20:45 [Mohamed Dicko] Sinon tout ce que moi j'ai reçu comme
+         règle de gestion,
+00:20:48 [Mohamed Dicko] c'est déjà implémenté quoi.
+00:20:49 [Abib Baya] Ok.
+00:20:50 [Abib Baya] Ok, papa.
+00:20:53 [Abib Baya] Ok, pas de je vais,
+         je vais voir quelque chose.
+00:20:58 [Abib Baya] Pas dans outil.
+00:21:09 [Abib Baya] Tu viens sur fenêtre fenêtre définie par
+         l'utilisateur.
+00:21:18 [Mohamed Dicko] Mais c'est le fin, il fallait, c'était OK.
+00:21:22 [Abib Baya] Va.
+00:21:26 [Abib Baya] OK,
+         normalement je devrais retrouver tes
+00:21:30 [Abib Baya] trucs-là ici les règles de
+         comptabilisation que tu as.
+00:21:37 [Mohamed Dicko] La fiche ici, se qual, se qual erano,
+         se qual erano.
+00:21:38 [Abib Baya] Tu as défini dans l'école ?
+00:21:46 [Abib Baya] Ch. Ch.
+00:21:49 [Abib Baya] Oui oui je sais pas comment tu as renommé
+         ça dans les trucs ou bien c'est la même
+00:21:55 [Abib Baya] les mêmes noms que tu que tu as vu sur
+         les trucs-là sur mon fichier Excel là.
+00:21:59 [Mohamed Dicko] Le cahier des charges, oui, oui, oui, oui,
+         exactement.
+00:22:02 [Abib Baya] C'est le cahier des charges, OK,
+         est-ce que c'est pas paramètres
+00:22:07 [Abib Baya] paramètres ou quoi quoi ?
+00:22:09 [Mohamed Dicko] Oui.
+00:22:11 [Mohamed Dicko] Là, on va descendre jusqu'au p.
+00:22:14 [Mohamed Dicko] Y me deja hacer.
+00:22:14 [Abib Baya] Cesar.
+00:22:20 [Abib Baya] Ouais,
+         ça on a des on est jusqu'à la fin du jour.
+00:22:28 [Abib Baya] Sinon, normalement c'est ici,
+         je devrais les retrouver en fait.
+00:22:31 [Mohamed Dicko] Comment si les arena, non?
+00:22:35 [Abib Baya] Ici c'est pas paramètres quelque règles
+         de comptabilisation ou bien les quelque
+00:22:40 [Abib Baya] chose comme ça.
+00:22:43 [Abib Baya] Dispara de contabilisation.
+00:22:43 [Mohamed Dicko] Je vais checker,
+         je vais checker dans le cahier des cahier
+00:22:47 [Mohamed Dicko] des charges.
+00:22:49 [Abib Baya] Voilà.
+00:22:51 [Mohamed Dicko] OK dans le cahier des charges parce que
+         c'était un fichier que tu m'avais partagé.
+00:22:57 [Abib Baya] Oui, oui.
+00:23:03 [Mohamed Dicko] Un fichier,
+         c'est tellement dans notre conversation.
+00:23:04 [Abib Baya] Merci, es la.
+00:23:07 [Abib Baya] Oui, oui, parce que là je vais,
+         je vais t'expliquer quelque chose aussi,
+00:23:14 [Abib Baya] parce que là voilà.
+00:23:17 [Abib Baya] Y a des précisions que je dois.
+00:23:20 [Mohamed Dicko] Non.
+00:23:26 [Mohamed Dicko] 0 Survivant, le président se servivant,
+         bien, c'est bien.
+00:23:31 [Abib Baya] Oui, concerne le regla.
+00:23:34 [Mohamed Dicko] Je suis en train de rechercher le fichier
+         là.
+00:23:38 [Abib Baya] Ok.
+00:23:44 [Mohamed Dicko] Et je l'avais téléchargé.
+00:23:57 [Mohamed Dicko] Ils sont sur les règles de gestion de la.
+00:24:03 [Mohamed Dicko] Non.
+00:24:12 [Mohamed Dicko] Je vais télécharger les 2 fichiers,
+         celui-là avec le.
+00:24:16 [Mohamed Dicko] Le PowerPoint est de negrite.
+00:24:18 [Abib Baya] Voilà.
+00:24:22 [Mohamed Dicko] Un dernièrement, j'ai travaillé sur GPA,
+         c'est ce qui fait que c'est.
+00:24:27 [Abib Baya] Ok.
+00:24:35 [Mohamed Dicko] C'était le combien déjà ?
+00:24:40 [Abib Baya] Attends, je vais,
+         je suis en train de chercher à mon niveau
+00:24:43 [Abib Baya] en même temps,
+         peut-être pour moi là ça serait un peu
+00:24:46 [Abib Baya] plus rapide.
+00:24:47 [Mohamed Dicko] Ok, OK, bien, c'était dans.
+00:24:53 [Mohamed Dicko] Parce que c'était dans teams,
+         c'était dans teams.
+00:24:54 [Abib Baya] Attends.
+00:24:57 [Mohamed Dicko] Tu les tu les a partagé dans le sens.
+00:24:59 [Mohamed Dicko] Ok.
+00:25:00 [Abib Baya] Oui, oui.
+00:25:05 [Mohamed Dicko] Parce que c'est le 9 12e mois,
+         non non 9 12e mois tu avais dit c'était
+00:25:09 [Mohamed Dicko] pas complet, tu vois,
+         je finis et puis il me l'envoie.
+00:25:14 [Abib Baya] C'est ça.
+00:25:17 [Abib Baya] Ouais, c'est un mail, je t'ai envoyé.
+00:25:21 [Mohamed Dicko] No.
+00:25:23 [Abib Baya] C'est pas parmi eux, n'est-ce pas ?
+00:25:25 [Mohamed Dicko] No, nos va a ser.
+00:25:28 [Abib Baya] Ah je comprends, c'est dans le.
+00:25:28 [Mohamed Dicko] Je pense que c'est celui de.
+00:25:33 [Abib Baya] Dans le chat de notre col.
+00:25:37 [Mohamed Dicko] Ok, comment est *** la arena, me mama.
+00:25:44 [Abib Baya] Ça c'était ça, c'est pas encore gestion.
+00:25:51 [Mohamed Dicko] Yannick.
+00:25:55 [Mohamed Dicko] Ah oui, César, César, César, César,
+         Yeles de Retrún, Yeles de Retrún.
+00:25:59 [Abib Baya] D'accord.
+00:26:00 [Abib Baya] OK.
+00:26:17 [Mohamed Dicko] Créer la Excel, OK.
+00:26:21 [Mohamed Dicko] Tu ne vois que le RDP national ?
+00:26:24 [Abib Baya] Cesar.
+00:26:26 [Mohamed Dicko] Mais son train de l'ouvrer.
+00:26:30 [Abib Baya] OK.
+00:26:49 [Mohamed Dicko] C'est parce que c'est pas
+         comptabilisation pour inscrire, non, non,
+00:26:52 [Mohamed Dicko] non.
+00:26:56 [Mohamed Dicko] Comptabilisation, prime, autorisation.
+00:27:00 [Abib Baya] Voilà, c'est ça.
+00:27:00 [Mohamed Dicko] Non.
+00:27:16 [Mohamed Dicko] Je vais te repartager l'écran pour que tu
+         puisses voir le.
+00:27:20 [Abib Baya] D'accord.
+00:27:32 [Mohamed Dicko] Ibrahimage.
+00:27:39 [Mohamed Dicko] Ok.
+00:27:48 [Mohamed Dicko] C'est pas.
+00:27:50 [Abib Baya] L'écran ?
+00:27:51 [Mohamed Dicko] Oui.
+00:27:53 [Abib Baya] Non, non.
+00:27:55 [Abib Baya] Je suis toujours sur un petit peu là.
+00:27:59 [Abib Baya] Voilà, maintenant c'est.
+00:28:01 [Mohamed Dicko] Je pense qu'il y a une latence entre toi
+         et moi. J'ai fait des actions,
+00:28:05 [Abib Baya] Cesar.
+00:28:06 [Mohamed Dicko] ça met un peu de temps avant que ça
+         arrive chez toi. OK donc là c'est.
+00:28:09 [Abib Baya] Tu sais, tu as inter la connexion.
+00:28:31 [Mohamed Dicko] Convention automatique.
+00:28:35 [Mohamed Dicko] Ok, là c'est bon, tu vois l'écran ?
+00:28:39 [Abib Baya] Ça charge.
+00:28:41 [Mohamed Dicko] Ok.
+00:28:51 [Abib Baya] Ok.
+00:29:03 [Abib Baya] Ok.
+00:29:08 [Abib Baya] J'ai dans comptabilisation.
+00:29:28 [Abib Baya] Tu vas sur la première table d'abord.
+00:29:33 [Mohamed Dicko] En la primera tab.
+00:29:36 [Abib Baya] Oui et au fait, faut tirer jusqu'à.
+00:29:39 [Mohamed Dicko] A ver la Bush.
+00:29:42 [Abib Baya] Ibrahim.
+00:29:49 [Abib Baya] Ok, très bien,
+         voilà ici ce que je vais préciser là.
+00:29:59 [Abib Baya] Voilà,
+         si c'est pour pouvoir comptabiliser les
+00:30:03 [Abib Baya] opérations qui sont qui s'effectuent sur
+         la table du de la Convention en fait par
+00:30:10 [Abib Baya] exemple, par exemple,
+         si c'est un nouveau contrat qu'on a
+00:30:15 [Abib Baya] finalisé là.
+00:30:19 [Abib Baya] Là déjà,
+         on va regarder si sur la convention qui
+00:30:25 [Abib Baya] est liée à si.
+00:30:28 [Abib Baya] Si c'est cette convention la péritrice
+         c'est oui ou bien c'est sûrement tu vois
+00:30:34 [Abib Baya] non si ça c'est sur oui donc tu viens ici
+         tu vois type type d'affaire.
+00:30:47 [Abib Baya] Oui, type d'affaires juste juste en bas,
+         non avant,
+00:30:47 [Mohamed Dicko] 20 types d'opération.
+00:30:52 [Abib Baya] avant d'arriver là-bas au début.
+00:31:01 [Abib Baya] Voilà tu vois ici il Yannick Yannick,
+         ça veut dire que c'est pas pertinent pour
+00:31:08 [Abib Baya] la comptabilisation de la donc type.
+00:31:11 [Mohamed Dicko] Ok, OK, OK.
+00:31:13 [Abib Baya] Type type d'affaire là quand tu pars sur
+         comment on appelle le contrat,
+00:31:19 [Abib Baya] c'est-à-dire sur l'u.
+         RDR on a les champs type type d'affaire
+00:31:24 [Abib Baya] au fait.
+00:31:26 [Mohamed Dicko] Ok, le même chien quoi.
+00:31:26 [Abib Baya] Tu vois, voilà, il y a les mêmes champs,
+         tu vas trouver les informations de
+00:31:32 [Abib Baya] comment on dit liste déroulante aussi
+         dans ces champs-là. Mais ici comme ici,
+00:31:37 [Abib Baya] on n'a pas besoin de ces informations-là
+         pour comptabiliser la prime.
+00:31:42 [Abib Baya] Raison pour laquelle ici ici j'ai jugé
+         nécessaire d'ajouter MA dans la liste
+00:31:43 [Mohamed Dicko] Ajá.
+00:31:48 [Mohamed Dicko] Ok.
+00:31:48 [Abib Baya] déroulante ici au niveau des paramétrages.
+00:31:52 [Mohamed Dicko] Ok.
+00:31:53 [Abib Baya] Pour dire que c'est pas pertinent après
+         tu vois.
+00:31:59 [Mohamed Dicko] Oui, oui, je vois un numéro.
+00:32:01 [Abib Baya] Oui, oui, 2e colonne, 2e colonne.
+00:32:06 [Abib Baya] Déjà une colonne là.
+00:32:08 [Abib Baya] Très bien, tu vois là,
+         c'est si je tenais à préciser.
+00:32:16 [Abib Baya] Tu vois j'ai fait 95 tiret New LFH c'est
+         pour montrer que la série voilà c'est
+00:32:22 [Mohamed Dicko] Nego, tu iras de la page.
+00:32:25 [Abib Baya] pour montrer que la série là c'est le New
+         LFH.
+00:32:31 [Abib Baya] Mais quand tu pars sur.
+00:32:32 [Mohamed Dicko] Ok.
+00:32:35 [Abib Baya] Quand tu pars sur les trucs là, OK,
+         excusez-moi,
+00:32:38 [Abib Baya] y a Adama qui m'appelle Allô ?
+00:32:42 [Abib Baya] Oui, oui, chef, ça va, oui,
+         ça va aller bien.
+00:32:54 [Abib Baya] Oui, oui, oui, oui, oui, oui.
+00:32:57 [Abib Baya] Je.
+00:33:00 [Abib Baya] Très bien, je.
+00:33:03 [Abib Baya] Je passe par là-bas,
+         je suis encore avec Nicolas, je termine,
+00:33:06 [Abib Baya] je viens.
+00:33:10 [Abib Baya] SBN, OK, je suis chez chez banou.
+00:33:18 [Abib Baya] Ok, OK, OK.
+00:33:23 [Abib Baya] Faut me rendre oui.
+00:33:25 [Abib Baya] OK, OK, merci bien.
+00:33:41 [Abib Baya] OK, dico, arrange.
+00:33:44 [Abib Baya] Voilà, je disais, tu vois ?
+00:33:45 [Mohamed Dicko] C'est un niveau de numéro de Siri.
+00:33:47 [Abib Baya] Très bien tu vois 95 tiret LFH là quand
+         tu pars dans SAP dans B One tu vas voir
+00:33:57 [Abib Baya] que les son numéro là c'est 95 au fait.
+00:34:02 [Mohamed Dicko] Et donc.
+00:34:03 [Abib Baya] Donc voilà c'est voilà.
+         C'est comme si ici là moi j'ai ajouté
+00:34:04 [Mohamed Dicko] Ok, OK, OK.
+00:34:09 [Abib Baya] tiret New LFH pour que tu puisses
+         comprendre quoi. Sinon c'est les 95.
+00:34:15 [Abib Baya] Voilà c'est les 95.
+00:34:15 [Mohamed Dicko] En Ecoman, en Ecoman, le 4 en 15.
+00:34:18 [Abib Baya] Voilà,
+         c'est les 95 là que le système reconnaît.
+00:34:22 [Mohamed Dicko] OKOKOK.
+00:34:23 [Abib Baya] Donc pour pouvoir pour pouvoir générer
+         les écritures au journal.
+00:34:27 [Abib Baya] Tu peux, tu peux,
+         tu peux partir dans tu peux aller,
+00:34:31 [Abib Baya] tu peux voir ça là-bas.
+00:34:34 [Mohamed Dicko] À tout de suite là, attends.
+00:34:37 [Abib Baya] Ou bien on continue d'abord.
+00:34:41 [Mohamed Dicko] Bon, ça dépend de toi,
+         c'est par rapport aux écrans quoi.
+00:34:43 [Abib Baya] Ok.
+00:34:44 [Mohamed Dicko] Si on doit aller dans bio,
+         je te partage l'écran de bio.
+00:34:48 [Abib Baya] Ok.
+00:34:50 [Mohamed Dicko] Ok, OKOKOK.
+00:34:53 [Mohamed Dicko] Tu portes bien un tout de suite là.
+00:34:56 [Abib Baya] Ok.
+00:35:17 [Mohamed Dicko] Ajá, Ya me sirvió.
+00:35:19 [Abib Baya] Je vais sa charge chez moi.
+00:35:21 [Mohamed Dicko] Ok, OK, OK, si la lata se la quitte.
+00:35:25 [Abib Baya] OK.
+00:35:30 [Mohamed Dicko] Ok.
+00:35:39 [Mohamed Dicko] OK, c'est bon.
+00:35:40 [Abib Baya] Ok Life.
+00:35:47 [Abib Baya] Voilà là pour l'achat.
+00:36:02 [Abib Baya] D'accord, c'est OK.
+00:36:19 [Mohamed Dicko] La machine, elle est hyper,
+         je sais pas si la connexion c'est.
+00:36:23 [Abib Baya] C'est la, ça doit être la connexion.
+00:36:29 [Abib Baya] La connexion.
+00:36:32 [Abib Baya] OK.
+00:36:36 [Mohamed Dicko] Donc on descend.
+00:36:41 [Abib Baya] Non, faut tirer vers la droite.
+00:36:48 [Abib Baya] Voilà.
+00:36:51 [Abib Baya] Ok OK OK voilà ici OK c'est bon tu vois
+         ici le numéro de cellulaire c'est sur New
+00:36:59 [Abib Baya] LF.
+00:37:01 [Abib Baya] Téléphone.
+00:37:03 [Mohamed Dicko] Ibrahim.
+00:37:03 [Abib Baya] Juste en haut. Voilà tu vois.
+         Donc quand tu essaies de voilà tu vois.
+00:37:09 [Abib Baya] Non c'est un peu voilà,
+         c'est un peu les mêmes informations qui
+00:37:14 [Abib Baya] se trouvent sur la partie série de
+         l'autre côté, mais sauf que.
+00:37:20 [Abib Baya] Quand tu, quand tu,
+         quand tu utilises les lettres-là comme ça
+00:37:20 [Mohamed Dicko] OK.
+00:37:25 [Abib Baya] le système ne va pas les reconnaître,
+         tu vois, non ?
+00:37:29 [Mohamed Dicko] Ok o K o K.
+00:37:30 [Abib Baya] Donc là faut indexer et puis tu fais
+         affichage information système,
+00:37:35 [Abib Baya] tu vas voir que le numéro que le système
+         il reconnaît ici c'est le 95.
+00:37:45 [Abib Baya] Fais fais affichage non à droite en haut
+         sur la barre la barre des tâches là en
+00:37:52 [Mohamed Dicko] Affichage, affichage.
+00:37:53 [Abib Baya] haut voilà voilà fais affichage voilà
+         information système.
+00:38:04 [Abib Baya] Information, voilà, clique dessus.
+00:38:08 [Abib Baya] Je répare, répare encore dessus.
+00:38:12 [Abib Baya] Affichage encore.
+00:38:18 [Mohamed Dicko] Ah sur affichage encore.
+00:38:20 [Abib Baya] Oui, oui.
+00:38:24 [Abib Baya] Voilà information système.
+         Voilà c'est bon maintenant viens viens
+00:38:30 [Abib Baya] indexer les champs là.
+00:38:33 [Mohamed Dicko] Ajá.
+00:38:36 [Abib Baya] Click dessus.
+00:38:43 [Abib Baya] Bon je suis un peu en retard.
+         Voilà faut indexer New LFH là tu vas voir
+00:38:49 [Abib Baya] que ça va t'indiquer quelque chose en
+         voilà. Voilà tu vois,
+00:38:51 [Mohamed Dicko] Oui, oui, amba, amba, wesh.
+00:38:54 [Abib Baya] voilà tranche du numéro 95 tu vois ? Non ?
+00:38:58 [Abib Baya] Donc tant que tu n'utilises pas ça dans
+         les règles-là,
+00:39:01 [Abib Baya] le système ne va pas reconnaître que
+         c'est les nuls que tu es en train de
+00:39:04 [Mohamed Dicko] OK, OK, OK.
+00:39:06 [Abib Baya] faire. Voilà, c'est juste pour ça.
+         J'ai indiqué les trucs-là.
+00:39:13 [Mohamed Dicko] OK, ça prend compte.
+00:39:16 [Abib Baya] Voilà.
+00:39:18 [Abib Baya] Donc je sais pas si c'est l'idée que tu
+         as.
+00:39:18 [Mohamed Dicko] Donc c'est donc c'est lui,
+         c'est lui seulement ou bien même c'est
+00:39:22 [Mohamed Dicko] pas c'est.
+00:39:23 [Abib Baya] Oui, c'est pareil pour tous les autres là.
+00:39:24 [Mohamed Dicko] Voilà pour les pour les autres aussi, OK.
+00:39:26 [Abib Baya] Voilà, c'est pareil pour tous les autres.
+00:39:31 [Abib Baya] C'est pareil pour tous les autres.
+00:39:39 [Mohamed Dicko] Lui, c'est quand on va voir un autre CNL.
+00:39:42 [Abib Baya] Voilà.
+00:39:46 [Mohamed Dicko] Ah lui, c'est 99.
+00:39:48 [Abib Baya] Voilà, c'est ça.
+00:39:49 [Mohamed Dicko] C'est un OK, OK, OK, donc c'est bon,
+         c'est bon, c'est bon.
+00:39:55 [Abib Baya] Voilà.
+00:39:57 [Abib Baya] Peut-être dans l'école tu peux tu peux
+         utiliser ces numéros-là mais sur la table
+00:40:04 [Abib Baya] des paramétrages peut-être tu peux faire
+         1IDV pour ramener les noms,
+00:40:10 [Abib Baya] les noms-là les CNL ou bien LFH je sais
+         pas.
+00:40:15 [Abib Baya] Ce qui est possible, on fait comme ça.
+00:40:18 [Mohamed Dicko] Ok, OK, OK.
+00:40:21 [Mohamed Dicko] Ok.
+00:40:21 [Abib Baya] C'est un peu ce que je voulais préciser
+         ou quoi ?
+00:40:25 [Mohamed Dicko] Non, c'est clair, c'est bien clair.
+00:40:27 [Abib Baya] Ok, viens sur le truc, OK ?
+00:40:28 [Mohamed Dicko] Très bien, claro.
+00:40:33 [Abib Baya] L'idée, l'idée, c'est quoi ici ?
+         À chaque fois, à chaque fois,
+00:40:37 [Abib Baya] le système doit venir vérifier d'abord le
+         numéro de série.
+00:40:41 [Abib Baya] Là est-ce que c'est une annulation ?
+         C'est un nouveau contrat qu'on est en
+00:40:46 [Abib Baya] train de faire ou bien c'est une
+         annulation ?
+00:40:50 [Abib Baya] Qu'on est en train de finaliser.
+         Voilà donc au moment de la finalisation,
+00:40:54 [Abib Baya] là c'est à ce moment,
+         il doit faire ses vérifications pour
+00:40:57 [Mohamed Dicko] Ok.
+00:40:57 [Abib Baya] pouvoir aller passer les Écritures au
+         journal.
+00:41:01 [Mohamed Dicko] Ok.
+00:41:02 [Abib Baya] Ok,
+         tu peux tu peux revenir sur le fichier
+00:41:05 [Abib Baya] Excel.
+00:41:08 [Mohamed Dicko] J'ai Excel, OK.
+00:41:20 [Abib Baya] Imprimante.
+00:41:23 [Mohamed Dicko] C'est bon.
+00:41:25 [Abib Baya] Ok, so.
+00:41:35 [Abib Baya] Voilà, ça c'est la garantie.
+00:41:40 [Abib Baya] Voilà la garantie aussi,
+         ça c'est pareil quand tu.
+00:41:50 [Abib Baya] Voilà qui, voilà.
+00:41:53 [Abib Baya] Ça aussi c'est ça,
+         compte beaucoup le système, le système,
+00:41:58 [Abib Baya] il reconnaît que LFHC 00100 des les trucs
+         comme ça quand tu pars sur la commande la
+00:42:06 [Abib Baya] commande client là.
+00:42:08 [Abib Baya] Tu vas là, tu verras,
+         tu verras sur les lignes là.
+00:42:15 [Abib Baya] Voilà une colonne qu'on appelle garantie
+         code garantie.
+00:42:20 [Mohamed Dicko] Ok.
+00:42:21 [Abib Baya] Voilà donc ça doit être spécifiquement
+         comme ça.
+00:42:27 [Mohamed Dicko] OK, le FHC tiret 001002000.
+00:42:28 [Abib Baya] Voilà voilà donc à chaque fois le système
+         doit aller checker au niveau des lignes
+00:42:37 [Abib Baya] parce que c'est 001 on est en train de
+         faire bien LFHUC 002 ou bien voilà en
+00:42:44 [Abib Baya] fonction de ça.
+00:42:46 [Abib Baya] Ça doit ça, voilà,
+         ça doit passer les Écritures du journal.
+00:42:51 [Mohamed Dicko] OK.
+00:42:52 [Abib Baya] Donc la fréquence, ensuite la fréquence.
+00:42:59 [Abib Baya] C'est ça revient un peu à ce que je viens
+         de t'expliquer tout de suite.
+00:43:05 [Abib Baya] Au niveau des séries,
+         là aussi tu quand tu pars sur quand tu
+00:43:10 [Abib Baya] pars sur la commande.
+00:43:15 [Abib Baya] Tu verras, tu verras un chien comme ça,
+         fréquence.
+00:43:20 [Mohamed Dicko] Tu veux qu'on parte là-bas ?
+00:43:21 [Abib Baya] Oui, oui, par là tu peux partir là-bas,
+         c'est comme si les 00135 là.
+00:43:31 [Abib Baya] C'est ça le code,
+         c'est ce que le système reconnaît en fait.
+00:43:36 [Abib Baya] Mais j'ai juste ajouté les descriptions
+         pour que tu puisses me comprendre, voilà.
+00:43:42 [Mohamed Dicko] Comprendre.
+00:43:45 [Abib Baya] Donc si il y a 0,
+         c'est pour dire que ça c'est unique.
+00:43:49 [Abib Baya] Si c'est 3,
+         c'est pour montrer que ça c'est annuel.
+00:43:52 [Abib Baya] Voilà, c'est ça.
+00:43:54 [Abib Baya] Tu es juste ça,
+         voilà et viens sur le menu latéral là.
+00:44:01 [Abib Baya] À gauche, voilà très bien,
+         tu verras un champ là-bas,
+00:44:06 [Abib Baya] mais je attends, va doucement,
+         y a type d'affaires direct,
+00:44:11 [Abib Baya] voir la périodicité de paiement des
+         primes,
+00:44:15 [Abib Baya] là faut cliquer dans ces champs-là.
+00:44:24 [Mohamed Dicko] Un chant déroulant.
+00:44:25 [Abib Baya] Oui, faut cliquer dedans. Très bien,
+         voilà c'est ça. Donc c'est ici,
+00:44:27 [Mohamed Dicko] Yannick, comercial, trimestral, semestral,
+         anuel, otro.
+00:44:31 [Abib Baya] ça doit venir lire quoi ?
+         Donc si c'est 0 là c'est pour dire que
+00:44:36 [Mohamed Dicko] OK.
+00:44:37 [Abib Baya] c'est unique.
+         Si c'est un pour dire c'est mensuel.
+00:44:42 [Abib Baya] Voilà, tu vois là ?
+00:44:44 [Mohamed Dicko] Ok, OK, OK.
+00:44:46 [Abib Baya] C'est ça.
+         Donc pour que les les systèmes puissent
+00:44:49 [Abib Baya] reconnaître là et puis aller faire les
+         Écritures au journal,
+00:44:53 [Abib Baya] il faudra que ça soit sur les zéros là ou
+         bien les un, les 4, les prix.
+00:44:57 [Abib Baya] Sinon si tu fais unique là le système ne
+         va pas comprendre.
+00:45:02 [Mohamed Dicko] Il faudrait que ça soit sur les chiffres
+         quoi, au lieu des lettres, les lettres,
+00:45:05 [Abib Baya] Voilà, voilà.
+00:45:06 [Mohamed Dicko] c'est uniquement pour la compréhension.
+00:45:08 [Abib Baya] Très bien, c'est ça.
+00:45:10 [Mohamed Dicko] Ok OK OK OK donc désormais ça doit
+         effacer,
+00:45:11 [Abib Baya] Si es appareil.
+00:45:13 [Mohamed Dicko] ça doit effacer les mensuel là et garder
+         uniquement 0123.
+00:45:16 [Abib Baya] Ouais.
+00:45:18 [Abib Baya] Se sa.
+00:45:19 [Mohamed Dicko] Toi, tu comprendras ça comme ça, non ?
+         0146.
+00:45:21 [Abib Baya] C'est ça.
+00:45:24 [Abib Baya] Oui.
+00:45:24 [Mohamed Dicko] OK, on va, on va, on va, on va.
+00:45:28 [Mohamed Dicko] Il ne commercial trimestre,
+         semestre de l'année, OKOK.
+00:45:33 [Mohamed Dicko] C'est bon pour ici aussi.
+00:45:36 [Abib Baya] Ok.
+00:45:38 [Abib Baya] Sauf si c'est sur la table des
+         paramétrages,
+00:45:41 [Abib Baya] là tu peux faire 1IDV pour ramener la
+         description mais l'opération doit être
+00:45:46 [Abib Baya] liée au au nombre.
+         Là je sais pas si c'est ce genre de
+00:45:50 [Abib Baya] truc-là c'est possible.
+00:45:53 [Mohamed Dicko] Bon, si toi tu arrives à le comprendre,
+         on va juste enlever les lettres.
+00:45:59 [Mohamed Dicko] Et puis garder les chiffres,
+         quand tu le vois, tu comprends.
+00:46:04 [Abib Baya] Bon comme souvent oui bon comme souvent
+         c'est les utilisateurs sinon là.
+00:46:05 [Mohamed Dicko] Que bon portón.
+00:46:08 [Mohamed Dicko] Oui, même les gens là-bas,
+         ils peuvent avoir des problèmes,
+00:46:10 [Mohamed Dicko] ils peuvent avoir des problèmes.
+00:46:11 [Abib Baya] Bon, c'est ça, les utilisateurs sinon la.
+00:46:17 [Abib Baya] La voix, sinon.
+00:46:18 [Mohamed Dicko] Il faut toujours,
+         il faut toujours garder les lettres aussi
+00:46:21 [Mohamed Dicko] pour l'explication.
+00:46:24 [Abib Baya] Voilà, si possible, si ça va pas,
+         si ça va pas.
+00:46:26 [Mohamed Dicko] Pompe.
+00:46:28 [Mohamed Dicko] Je vais voir comment ça peut.
+         Je vais voir comment ça peut marcher.
+00:46:32 [Mohamed Dicko] Peut-être le garder en paramètre non ?
+         Et entre parenthèses, je vais dire.
+00:46:32 [Abib Baya] Oui, oui.
+00:46:37 [Abib Baya] Voilà peut-être.
+00:46:38 [Mohamed Dicko] On garde le 0 mais devant entre
+         parenthèses, on donne l'explication.
+00:46:41 [Abib Baya] Voilà, voilà.
+00:46:43 [Mohamed Dicko] Ça reste quand même un champ de.
+00:46:46 [Mohamed Dicko] Il s'en qui de.
+00:46:48 [Abib Baya] Ce ça.
+00:46:50 [Mohamed Dicko] OK, OK, OK, OK.
+00:46:54 [Mohamed Dicko] Ok, c'est bon pour vous.
+00:46:55 [Abib Baya] Ok, d'accord,
+         j'ai encore sur les fichiers.
+00:47:02 [Mohamed Dicko] Ok.
+00:47:22 [Mohamed Dicko] La conexion est très lenta.
+00:47:25 [Abib Baya] Cesar.
+00:47:27 [Abib Baya] C'est 2 3 lr server quoi.
+00:47:31 [Mohamed Dicko] Ok, OK, OK.
+00:47:39 [Abib Baya] Et là même,
+         c'est presque la descente de ce jour-là.
+00:47:49 [Mohamed Dicko] On est sur le fichier Excel.
+00:47:54 [Mohamed Dicko] Ok.
+00:47:56 [Abib Baya] Fois.
+00:47:59 [Abib Baya] Ok, la catégorie d'assurance.
+00:48:04 [Abib Baya] Ok, la catégorie d'assurance également,
+         c'est par ligne.
+00:48:12 [Abib Baya] Quand tu prends,
+         quand tu prends la garantie 001 là.
+00:48:21 [Abib Baya] C'est pour te dire que chaque garantie
+         est liée à un à une catégorie tu vois non
+00:48:28 [Abib Baya] ?
+         Donc au moment de la comptabilisation de
+00:48:30 [Mohamed Dicko] Ok.
+00:48:31 [Abib Baya] la comptabilisation de la prime de
+         système doit aller checker d'abord.
+00:48:37 [Abib Baya] Sur la garantie qui se trouve sur la
+         ligne,
+00:48:40 [Abib Baya] là est-ce que c'est dans la catégorie
+         assurance décès ou bien c'est frais de
+00:48:42 [Mohamed Dicko] Ajá, ajá.
+00:48:45 [Abib Baya] gestion ou bien les trucs comme ça ?
+00:48:50 [Abib Baya] Voilà, en même temps je attends,
+         je vais te montrer ça pour que tu puisses
+00:48:55 [Abib Baya] mieux comprendre aussi.
+00:48:56 [Mohamed Dicko] Ok, donc on retourne sur le sapin.
+00:48:59 [Abib Baya] Muy bien, vivo.
+00:49:03 [Abib Baya] Là je vois que ça, c'est un peu bizarre.
+00:49:06 [Mohamed Dicko] Ouais, l'assurance est balaise quand même.
+00:49:19 [Abib Baya] Voilà, essaie,
+         essaie de faire dernier enregistrement.
+00:49:22 [Mohamed Dicko] Si.
+00:49:26 [Mohamed Dicko] Devenir extremo.
+00:49:28 [Abib Baya] Oui,
+         les flèches dont je t'avais montré en
+00:49:30 [Abib Baya] roulant.
+00:49:30 [Mohamed Dicko] Ah ici la bouche.
+00:49:33 [Abib Baya] Voilà, très bien.
+00:49:37 [Abib Baya] Fermi.
+00:50:08 [Abib Baya] Très bien, tu vois, voilà,
+         tu vois les garanties en ligne là.
+00:50:11 [Mohamed Dicko] Et tu vois, vois.
+00:50:17 [Abib Baya] Très bien donc pour pouvoir comptabiliser
+         une prime à chaque fois,
+00:50:22 [Abib Baya] tu dois vérifier d'abord le numéro de ce
+         qu'on vient de voir,
+00:50:27 [Abib Baya] et puis tu vas voir la fréquence,
+         c'est-à-dire la périodicité.
+00:50:32 [Abib Baya] Paiement des primes si c'est en unique ou
+         bien c'est annuel.
+00:50:37 [Abib Baya] Ensuite tu vas venir voir cette garantie
+         au niveau des lits ici.
+00:50:42 [Abib Baya] Voilà et si tu retrouves la garantie il
+         faut aller voir.
+00:50:47 [Abib Baya] Est-ce que la garantie là c'est sur c'est
+         dans quelle catégorie ?
+00:50:52 [Abib Baya] Donc pour pouvoir retrouver la catégorie
+         clique sur la flèche de la voilà la
+00:50:58 [Abib Baya] flèche jaune là.
+00:51:01 [Abib Baya] De la garantie.
+00:51:03 [Mohamed Dicko] Sur la.
+00:51:05 [Abib Baya] Oui, oui, voilà, très bien, clique,
+         clique dessus.
+00:51:16 [Abib Baya] Très bien, tu vois groupe d'articles là.
+00:51:23 [Abib Baya] Voilà,
+         c'est ça la catégorie d'assurance au fait
+00:51:25 [Abib Baya] ?
+00:51:27 [Mohamed Dicko] Assurance décès.
+00:51:28 [Abib Baya] C'est le 8e. Voilà, c'est sur le 8e,
+         c'est là-bas.
+00:51:32 [Abib Baya] Tu viens lire la garantie assurance comme
+         on appelle la catégorie d'assurance,
+00:51:38 [Abib Baya] tu vois là ?
+00:51:39 [Mohamed Dicko] Ok, OK.
+00:51:41 [Abib Baya] Voilà, c'est un pizza.
+00:51:44 [Abib Baya] L'assurance des normalement,
+         le code c'est ça et.
+00:51:51 [Mohamed Dicko] *** ça.
+00:51:52 [Abib Baya] Oui, oui.
+00:51:54 [Mohamed Dicko] Ok.
+00:51:56 [Abib Baya] Y a assurance décès,
+         y a assurance épargne, y a assurance mix,
+00:52:02 [Abib Baya] assurance vie.
+00:52:03 [Mohamed Dicko] Voyage.
+00:52:05 [Abib Baya] Voilà non pour les voyages,
+         voyages et puis les autres là tu laisses
+00:52:05 [Mohamed Dicko] Y Yan.
+00:52:10 [Abib Baya] ça c'est à partir des assurance
+         capitalisation, assurance complémentaire,
+00:52:15 [Abib Baya] assurance décès, assurance épargne,
+         assurance mixte,
+00:52:18 [Abib Baya] assurance vie dans les autres là.
+00:52:20 [Mohamed Dicko] C'est tout ce que nos interesa.
+00:52:22 [Abib Baya] Voilà les autres. Bon,
+         les frais de gestion aussi.
+00:52:26 [Abib Baya] Les frais de gestion, on a besoin de ça.
+00:52:30 [Mohamed Dicko] L'assurance cafétéria, là,
+         on n'a pas besoin.
+00:52:32 [Abib Baya] Oui.
+00:52:34 [Abib Baya] Non, non, non, non.
+00:52:37 [Mohamed Dicko] Même quand on doit prendre le café.
+00:52:40 [Abib Baya] Tu dis ?
+00:52:41 [Mohamed Dicko] Et demain, quand on doit prendre le café ?
+00:52:45 [Abib Baya] Non, y a un truc qui gère ça,
+         c'est pas gérer ici.
+00:52:48 [Mohamed Dicko] Ok, OK, OK.
+00:52:54 [Abib Baya] Ah si non, si on comptabilise pas vos thé,
+         vos café, là c'est pas bon.
+00:52:59 [Mohamed Dicko] Ay, carama, carama, carama.
+00:53:01 [Abib Baya] C'est pris en compte quelque part.
+00:53:04 [Mohamed Dicko] Ok, OK.
+00:53:06 [Abib Baya] D'accord, voilà,
+         c'est un peu ce que je voulais
+00:53:08 [Abib Baya] t'expliquer par rapport aux catégories là
+         donc,
+00:53:11 [Abib Baya] c'est-à-dire à chaque fois tu dois venir
+         lire au niveau des lignes,
+00:53:15 [Abib Baya] les lignes du contrat,
+         la garantie qui est liée.
+00:53:17 [Mohamed Dicko] Ajá.
+00:53:18 [Abib Baya] Donc quand tu retrouves la garantie,
+         tu pars regarder.
+00:53:19 [Mohamed Dicko] Et.
+00:53:21 [Abib Baya] C'est dans quelle catégorie ?
+         Est-ce que c'est ou bien c'est épargne ou
+00:53:27 [Abib Baya] bien c'est frais de gestion ?
+00:53:30 [Abib Baya] Voilà, en fonction de ça, tu pars,
+         on revient dans le fichier Excel encore
+00:53:35 [Mohamed Dicko] Ok.
+00:53:35 [Abib Baya] tu pars à l'étape suivante pour aller
+         vérifier l'information.
+00:53:37 [Mohamed Dicko] Ok.
+00:53:40 [Abib Baya] C'est comme si tu vérifies toutes ces
+         étapes-là avant. C'est voilà,
+00:53:41 [Mohamed Dicko] C'est un cascade quoi.
+00:53:44 [Abib Baya] tu vérifies toutes ces informations avant
+         d'aller comptabiliser.
+00:53:59 [Mohamed Dicko] Ok,
+         donc là on a quitté catégorie d'assurance
+00:54:02 [Mohamed Dicko] et type d'opération.
+00:54:03 [Abib Baya] Voilà, voilà, clique, clique,
+         clique dedans.
+00:54:14 [Abib Baya] En bas, Ah oui, sur les la 2e.
+00:54:19 [Abib Baya] Voilà.
+00:54:21 [Abib Baya] Voilà la liste de là,
+         y A quoi et quoi dedans ?
+00:54:25 [Abib Baya] Ah voilà, OKOKOKOK.
+00:54:27 [Mohamed Dicko] Par défaut, c'est sur NA,
+         mais dans la liste déroulante,
+00:54:31 [Abib Baya] Oui, oui.
+00:54:33 [Mohamed Dicko] y a AR invoice AR crédit note AP invoice.
+00:54:36 [Abib Baya] Ouais bon pour la prime je vois,
+         je vois ici pour la prime, là c'est pas,
+00:54:42 [Abib Baya] c'est pas pertinent, c'est lorsque voilà,
+         c'est lorsque ce qu'on veut comptabiliser
+00:54:45 [Mohamed Dicko] Ok.
+00:54:49 [Abib Baya] les.
+00:54:50 [Abib Baya] Les sinistres, là,
+         quand les prestations sinistres,
+00:54:53 [Abib Baya] c'est là où je t'ai montré tout à l'heure,
+         là où il y a l'estimation, là voilà,
+00:54:59 [Abib Baya] voilà, c'est là-bas qu'on aura dénoué ça.
+         Voilà, c'est très bien.
+00:55:01 [Mohamed Dicko] Clams.
+00:55:03 [Mohamed Dicko] Ok, OK, OK.
+00:55:06 [Mohamed Dicko] Ok.
+00:55:06 [Abib Baya] Oh maintenant, type de contrat,
+         type de contrat, c'est.
+00:55:11 [Abib Baya] Voilà, ça c'est pour constater,
+         est-ce que c'est un contrat groupe ?
+00:55:16 [Mohamed Dicko] Non, c'est un DVD.
+00:55:17 [Abib Baya] Ou bien c'est un contrat ?
+         Voilà ou c'est individuel, très bien.
+00:55:21 [Abib Baya] Donc ce que le système reconnaît ici,
+         là c'est le premier là individuel là et
+00:55:27 [Abib Baya] puis groupe sans et donc c'est pour juste
+         pour la compréhension. J'ai ajouté les.
+00:55:29 [Mohamed Dicko] Ok.
+00:55:31 [Mohamed Dicko] Explique.
+00:55:33 [Abib Baya] Voilà.
+00:55:34 [Mohamed Dicko] OKOKOKOK,
+         maintenant elle est tous toute là et puis
+00:55:35 [Abib Baya] Si.
+00:55:37 [Mohamed Dicko] elle a le système ne comprend pas ça.
+00:55:40 [Abib Baya] Le système comprend ça, bien sûr.
+00:55:46 [Abib Baya] Ça, c'est bon, oui, oui.
+00:55:46 [Mohamed Dicko] Ok,
+         donc après le type de contrat y a code J.
+00:55:51 [Abib Baya] Voilà, ça c'est pour les commissions,
+         pour les commissions,
+00:55:56 [Abib Baya] donc c'est pas pertinent ici.
+00:55:58 [Mohamed Dicko] Ok.
+00:56:00 [Abib Baya] OK, un type intermédiaire aussi,
+         c'est pas pertinent ça,
+00:56:01 [Mohamed Dicko] Ok.
+00:56:06 [Abib Baya] c'est pour les comment on appelle les
+         intermédiaires, les commerciaux.
+00:56:11 [Mohamed Dicko] Le soporter la perception,
+         le soporter la perception.
+00:56:13 [Abib Baya] Voilà très bien c'est ça.
+00:56:16 [Abib Baya] C'est ça.
+         Donc pour comptabiliser la prime,
+00:56:18 [Mohamed Dicko] Ok.
+00:56:20 [Abib Baya] c'est les informations que nous venons de
+         voir. Là il regarde tout ça.
+00:56:25 [Abib Baya] Donc si il regarde tout ça maintenant,
+         il vient, il vient,
+00:56:30 [Abib Baya] il vient au niveau de des comptes là.
+00:56:34 [Abib Baya] Tu vois là où il y a comment on appelle
+         type de sélection.
+00:56:39 [Mohamed Dicko] Ok.
+00:56:40 [Abib Baya] Voilà.
+00:56:43 [Abib Baya] Donc voilà, ça c'est juste pour préciser,
+         c'est un compte,
+00:56:47 [Abib Baya] on est en train de comptabiliser parce
+         que il y a 222 types de comptabilisation,
+00:56:52 [Abib Baya] soit on comptabilise un compte,
+         soit c'est les BP qu'on est en train de
+00:56:57 [Abib Baya] comptabiliser.
+00:56:59 [Mohamed Dicko] Ok.
+00:56:59 [Abib Baya] Voilà donc ici c'est compte,
+         c'est le compte où on est en train de
+00:57:05 [Abib Baya] comptabiliser.
+         On précise que c'est un compte.
+00:57:06 [Mohamed Dicko] Ok.
+00:57:09 [Abib Baya] Ensuite le compte même en question.
+00:57:13 [Abib Baya] De Nimero.
+00:57:13 [Mohamed Dicko] Le compte en question,
+         ça c'est le numéro de compte quoi.
+00:57:16 [Abib Baya] Voilà très bien,
+         c'est le numéro de compte que ça doit
+00:57:20 [Abib Baya] prendre au niveau des Écritures au
+         journal.
+00:57:23 [Mohamed Dicko] Ok.
+00:57:25 [Abib Baya] Non,
+         ça c'est les trucs que moi-même j'ai mis
+00:57:27 [Abib Baya] là-bas.
+00:57:30 [Abib Baya] Non, la source des montants,
+         donc c'est ça,
+00:57:32 [Abib Baya] c'est juste pour l'information et c'est
+         juste pour montrer que c'est la prime,
+00:57:37 [Abib Baya] c'est la prime qu'on est en train de
+         comptabiliser.
+00:57:42 [Mohamed Dicko] Ben.
+00:57:42 [Abib Baya] Voilà et puis et puis voilà,
+         tu vois signe plus plus là.
+00:57:49 [Abib Baya] Voilà,
+         c'est pour montrer que là où il y a les
+00:57:52 [Abib Baya] plus plus,
+         là tu n'es pas obligé de mettre plus
+00:57:56 [Abib Baya] avant les montants.
+00:57:58 [Abib Baya] Non, c'est pour montrer seulement que ça,
+         c'est le nom positif quoi.
+00:58:03 [Abib Baya] Là où il y a les plus plus là.
+         Donc maintenant là où il y a moins de
+00:58:06 [Mohamed Dicko] Et quand c'est négatif, voilà,
+         quand c'est négatif,
+00:58:08 [Abib Baya] voilà, c'est en ce moment.
+00:58:09 [Mohamed Dicko] il doit paraître moins.
+00:58:11 [Abib Baya] Voilà, si ça.
+00:58:13 [Mohamed Dicko] OK, OK.
+00:58:15 [Abib Baya] Voilà, c'est un pizza quoi.
+00:58:18 [Mohamed Dicko] Ok.
+00:58:22 [Mohamed Dicko] Ok.
+00:58:23 [Abib Baya] Je pense, je pense que c'est un peu ça.
+00:58:26 [Mohamed Dicko] On a fait le tour quoi.
+00:58:28 [Abib Baya] Voilà bon, il y a les autres là,
+         mais je pense que ça déjà tu peux tu peux
+00:58:34 [Abib Baya] corriger ça.
+00:58:37 [Mohamed Dicko] On implémente au fur à mesure quoi pour
+         que ?
+00:58:37 [Abib Baya] Ensuite ?
+00:58:39 [Abib Baya] Voilà, c'est ça.
+00:58:44 [Abib Baya] Très bien, voilà, c'est ça.
+00:58:47 [Mohamed Dicko] Parce que c'est un peu large aussi.
+00:58:49 [Abib Baya] C'est ça.
+00:58:51 [Mohamed Dicko] Ok,
+         donc moi je vais implémenter tout ce
+00:58:53 [Mohamed Dicko] qu'on a dit aujourd'hui avant ton retour,
+         on check si y a des choses à ajouter ou
+00:58:55 [Abib Baya] Voilà, voilà.
+00:58:58 [Mohamed Dicko] si on continue.
+00:58:59 [Abib Baya] Oui, oui, c'est ça.
+00:59:00 [Mohamed Dicko] Parce qu'on a déjà fait,
+         on a déjà fait grand. Là,
+00:59:03 [Abib Baya] C'est ça.
+00:59:04 [Mohamed Dicko] il y a juste des petits ajustements à
+         faire et c'est bon, OK ?
+00:59:06 [Abib Baya] Tout à fait, tout à fait.
+00:59:11 [Abib Baya] A.
+00:59:11 [Mohamed Dicko] Ok.
+00:59:12 [Abib Baya] A autre console.
+00:59:14 [Mohamed Dicko] OK, tu mandas un mal officiel.
+00:59:15 [Abib Baya] Non mais je resterai,
+         je resterai disponible en cas au cas où
+00:59:19 [Abib Baya] tu auras besoin de moi pour les trucs.
+         Là on peut voir ensemble.
+00:59:25 [Mohamed Dicko] T'as même pendant les congés ?
+00:59:26 [Abib Baya] Oui, bien sûr.
+00:59:28 [Mohamed Dicko] Ok, OK, OK, OK, donc ça marche, ça marche.
+00:59:32 [Abib Baya] Si je suis pas quelque part.
+00:59:33 [Mohamed Dicko] La marche.
+00:59:35 [Mohamed Dicko] Non, y a pas de problème.
+         Si tu n'es pas libre, seulement dis-le.
+00:59:39 [Abib Baya] Voilà.
+00:59:39 [Mohamed Dicko] Sinon on peut même laisser même jusqu'à
+         ton retour, ça dépendra de toi.
+00:59:44 [Abib Baya] D'accord, pas de problème.
+00:59:47 [Mohamed Dicko] OK.
+00:59:49 [Abib Baya] Merci bien.
+00:59:49 [Mohamed Dicko] Ok, donc on fait ça ?
+00:59:51 [Abib Baya] On fait comme ça, merci bien.
+00:59:52 [Mohamed Dicko] Tu m'envoies le voilà le fichier de
+         transcription.
+00:59:56 [Abib Baya] Ok.
+00:59:58 [Mohamed Dicko] OK, bye, bye, bye, bye.
+00:59:58 [Abib Baya] Merci beaucoup.

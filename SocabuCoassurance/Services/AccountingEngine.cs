@@ -253,14 +253,14 @@ namespace Socabu.Coassurance.Services
         private static bool Matches(AccountingRuleLine r, CoassuranceDocumentContext ctx, DocumentLineContext docLine)
         {
             if (r.IsCancellationRule != ctx.IsCancellation) return false;
-            if (!MatchField(r.TypeAffaire, ctx.TypeAffaire)) return false;
-            if (!MatchField(r.SerieSource, ctx.Serie)) return false;
-            if (!MatchField(r.Frequence, ctx.Frequence)) return false;
+            if (!MatchTokenOrPrefix(r.TypeAffaire, ctx.TypeAffaire)) return false;
+            if (!MatchTokenOrPrefix(r.SerieSource, ctx.Serie)) return false;
+            if (!MatchFrequence(r.Frequence, ctx.Frequence)) return false;
             if (!MatchField(r.TypeOperation, ctx.TypeOperation)) return false;
-            if (!MatchField(r.TypeContrat, ctx.TypeContrat) && !string.Equals(r.TypeContrat, "Tous/Toutes", StringComparison.OrdinalIgnoreCase))
+            if (!MatchTokenOrPrefix(r.TypeContrat, ctx.TypeContrat) && !string.Equals(r.TypeContrat, "Tous/Toutes", StringComparison.OrdinalIgnoreCase))
                 return false;
             if (!MatchField(r.CodeJE, ctx.CodeJE)) return false;
-            if (!MatchField(r.TypeIntermediaire, ctx.TypeIntermediaire)) return false;
+            if (!MatchTokenOrPrefix(r.TypeIntermediaire, ctx.TypeIntermediaire)) return false;
 
             if (docLine != null)
             {
@@ -282,6 +282,46 @@ namespace Socabu.Coassurance.Services
             if (IsWildcard(ruleVal)) return true;
             if (string.IsNullOrWhiteSpace(docVal)) return false;
             return string.Equals(ruleVal.Trim(), docVal.Trim(), StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Gère les valeurs au format "95" vs "95-NEW-LFH", "Individual" vs "Individual-Individuel", etc.
+        /// </summary>
+        private static bool MatchTokenOrPrefix(string ruleVal, string docVal)
+        {
+            if (MatchField(ruleVal, docVal)) return true;
+            if (IsWildcard(ruleVal) || string.IsNullOrWhiteSpace(docVal)) return false;
+
+            string r = ruleVal.Trim();
+            string d = docVal.Trim();
+            string rPrefix = r.Split('-')[0].Trim();
+            string dPrefix = d.Split('-')[0].Trim();
+            return string.Equals(rPrefix, dPrefix, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Mappe les codes numériques SAP B1 (0, 1, 2, 3, 4, 5) et les libellés (Unique, Mensuelle, Annuelle...).
+        /// </summary>
+        private static bool MatchFrequence(string ruleVal, string docVal)
+        {
+            if (MatchTokenOrPrefix(ruleVal, docVal)) return true;
+            if (IsWildcard(ruleVal) || string.IsNullOrWhiteSpace(docVal)) return false;
+
+            string normR = NormalizeFrequenceCode(ruleVal);
+            string normD = NormalizeFrequenceCode(docVal);
+            return string.Equals(normR, normD, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string NormalizeFrequenceCode(string val)
+        {
+            string v = val.Trim().ToUpperInvariant();
+            if (v == "0" || v.StartsWith("0-") || v.Contains("UNIQUE")) return "0";
+            if (v == "1" || v.StartsWith("1-") || v.Contains("MENSUEL")) return "1";
+            if (v == "2" || v.StartsWith("2-") || v.Contains("TRIMEST")) return "2";
+            if (v == "3" || v.StartsWith("3-") || v.Contains("ANNUEL")) return "3";
+            if (v == "4" || v.StartsWith("4-") || v.Contains("SEMEST")) return "4";
+            if (v == "5" || v.StartsWith("5-") || v.Contains("AUTRE")) return "5";
+            return v;
         }
 
         private static bool IsWildcard(string val)

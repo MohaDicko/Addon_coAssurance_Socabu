@@ -40,16 +40,16 @@ namespace Socabu.Coassurance.UI
                     DocEntry = doc.DocEntry,
                     DocNum = doc.DocNum.ToString(),
                     BaseOrdrDocEntry = doc.DocEntry,
-                    Serie = GetSeriesName(doc.Series),
+                    Serie = doc.Series.ToString(),
                     NumPolice = TryGetUdf(doc.UserFields, "U_NUM_POLICE", doc.NumAtCard),
                     CardCodeSouscripteur = doc.CardCode,
                     DocDate = doc.DocDate,
                     TypeCoassurance = ParseType(Convert.ToString(doc.UserFields.Fields.Item(UiConfig.UdfType).Value)),
                     ConventionDocEntry = ToInt(doc.UserFields.Fields.Item(UiConfig.UdfConv).Value),
-                    TypeAffaire = TryGetUdf(doc.UserFields, "U_TYPE_AFFAIRE", "Direct-Endirect"),
-                    TypeIntermediaire = TryGetUdf(doc.UserFields, "U_TYPE_INTERM", "NA"),
-                    TypeContrat = TryGetUdf(doc.UserFields, "U_GRP_IND", "Individual-Individuel"),
-                    Frequence = TryGetUdf(doc.UserFields, "U_FREQUENCE", "0-Unique"),
+                    TypeAffaire = TryGetUdfAny(doc.UserFields, new[] { "U_BusinType", "U_TYPE_AFFAIRE" }, "Direct"),
+                    TypeIntermediaire = TryGetUdfAny(doc.UserFields, new[] { "U_AgentTyp", "U_TYPE_INTERM" }, "NA"),
+                    TypeContrat = TryGetUdfAny(doc.UserFields, new[] { "U_IndGroup", "U_GRP_IND" }, "Individual"),
+                    Frequence = TryGetUdfAny(doc.UserFields, new[] { "U_RenPeriod", "U_FREQUENCE" }, "0"),
                     CodeJE = TryGetUdf(doc.UserFields, "U_CODE_JE", "NA"),
                     PrimeTotale = doc.DocTotal
                 };
@@ -62,11 +62,15 @@ namespace Socabu.Coassurance.UI
                                             ?? TryGetUdfObj(doc.Lines.UserFields, "U_MNT_COMM"));
                     sumComm += commLine;
 
+                    string categ = GetItemGroupName(doc.Lines.ItemCode);
+                    if (string.IsNullOrWhiteSpace(categ))
+                        categ = TryGetUdf(doc.Lines.UserFields, "U_CATEG_ASSUR", "NA");
+
                     ctx.Lines.Add(new DocumentLineContext
                     {
                         LineNum = doc.Lines.LineNum,
                         Garantie = doc.Lines.ItemCode,
-                        CategorieAssurance = TryGetUdf(doc.Lines.UserFields, "U_CATEG_ASSUR", "NA"),
+                        CategorieAssurance = categ,
                         PrimeNette = doc.Lines.LineTotal,
                         MontantCommission = commLine
                     });
@@ -108,6 +112,28 @@ namespace Socabu.Coassurance.UI
             {
                 Marshal.ReleaseComObject(rs);
             }
+        }
+
+        private string GetItemGroupName(string itemCode)
+        {
+            if (string.IsNullOrWhiteSpace(itemCode)) return null;
+            string sql = $@"
+                SELECT T1.""ItmsGrpNam""
+                FROM ""OITM"" T0
+                INNER JOIN ""OITB"" T1 ON T0.""ItmsGrpCod"" = T1.""ItmsGrpCod""
+                WHERE T0.""ItemCode"" = '{SqlHelper.Escape(itemCode.Trim())}'";
+            return SqlHelper.ExecuteScalar<string>(_co, sql, null);
+        }
+
+        private static string TryGetUdfAny(UserFields userFields, string[] names, string fallback)
+        {
+            foreach (var name in names)
+            {
+                object obj = TryGetUdfObj(userFields, name);
+                string s = obj == null ? null : Convert.ToString(obj);
+                if (!string.IsNullOrWhiteSpace(s)) return s.Trim();
+            }
+            return fallback;
         }
 
         private string GetSeriesName(int seriesCode)

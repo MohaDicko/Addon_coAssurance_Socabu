@@ -131,25 +131,16 @@ namespace Socabu.Coassurance
 
         private void SetupStandardDocumentFields()
         {
-            foreach (var t in new[] { "ORDR", "OINV", "OSCL" })
+            // ORDR couvre automatiquement tous les documents marketing (ORDR, OINV, etc.) dans SAP B1
+            foreach (var t in new[] { "ORDR", "OSCL" })
             {
                 AddField(t, "SOC_COASS", "Affaire en coassurance", BoFieldTypes.db_Alpha, 5,
                     validValues: new[] { "NON", "OUI" }, defaultValue: "NON");
                 AddField(t, "SOC_TYPE", "Type de coassurance", BoFieldTypes.db_Alpha, 20,
                     validValues: new[] { "Acceptée", "Cédée" });
                 AddField(t, "SOC_CONV", "Convention de coassurance", BoFieldTypes.db_Alpha, 20);
+                AddField(t, "SOC_ORDER", "ORDR de base", BoFieldTypes.db_Numeric, 11);
             }
-
-            // Traçabilité document -> ORDR de base
-            AddField("OINV", "SOC_ORDER", "ORDR de base", BoFieldTypes.db_Numeric, 11);
-            AddField("OSCL", "SOC_ORDER", "ORDR de base", BoFieldTypes.db_Numeric, 11);
-
-            // Side Menu Émission Périodique / Facture (OINV)
-            AddField("OINV", "SOC_PROD", "Produit souscrit", BoFieldTypes.db_Alpha, 50);
-            AddField("OINV", "SOC_TYPAFF", "Type d'affaire", BoFieldTypes.db_Alpha, 50);
-            AddField("OINV", "SOC_TYPINT", "Type d'intermédiaire", BoFieldTypes.db_Alpha, 50);
-            AddField("OINV", "SOC_GRPIND", "Group/Individuel", BoFieldTypes.db_Alpha, 30);
-            AddField("OINV", "SOC_PERIOD", "Périodicité émission primes", BoFieldTypes.db_Alpha, 30);
         }
 
         private void AddTable(string name, string desc, BoUTBTableType type)
