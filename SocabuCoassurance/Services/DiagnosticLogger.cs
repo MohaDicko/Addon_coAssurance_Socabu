@@ -42,9 +42,9 @@ namespace Socabu.Coassurance.Services
             Write("ERROR", source, sb.ToString());
         }
 
-        public static IDisposable Measure(string source, string operation, long slowThresholdMs = 500)
+        public static IDisposable Measure(string source, string operation, long slowThresholdMs = 500, bool onlyLogSlow = false)
         {
-            return new PerfScope(source, operation, slowThresholdMs);
+            return new PerfScope(source, operation, slowThresholdMs, onlyLogSlow);
         }
 
         private static void Write(string level, string source, string message)
@@ -73,13 +73,15 @@ namespace Socabu.Coassurance.Services
             private readonly string _source;
             private readonly string _operation;
             private readonly long _slowThresholdMs;
+            private readonly bool _onlyLogSlow;
             private readonly Stopwatch _sw;
 
-            public PerfScope(string source, string operation, long slowThresholdMs)
+            public PerfScope(string source, string operation, long slowThresholdMs, bool onlyLogSlow)
             {
                 _source = source;
                 _operation = operation;
                 _slowThresholdMs = slowThresholdMs;
+                _onlyLogSlow = onlyLogSlow;
                 _sw = Stopwatch.StartNew();
             }
 
@@ -89,7 +91,7 @@ namespace Socabu.Coassurance.Services
                 long ms = _sw.ElapsedMilliseconds;
                 if (ms >= _slowThresholdMs)
                     Write("SLOW", _source, $"{_operation} terminé en {ms} ms (seuil {_slowThresholdMs} ms)");
-                else
+                else if (!_onlyLogSlow)
                     Write("PERF", _source, $"{_operation} : {ms} ms");
             }
         }

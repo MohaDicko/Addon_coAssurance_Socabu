@@ -58,7 +58,8 @@ namespace Socabu.Coassurance.UI
                 for (int i = 0; i < doc.Lines.Count; i++)
                 {
                     doc.Lines.SetCurrentLine(i);
-                    double commLine = ToDouble(TryGetUdfObj(doc.Lines.UserFields, "U_MNT_COMM"));
+                    double commLine = ToDouble(TryGetUdfObj(doc.Lines.UserFields, "U_CommAm")
+                                            ?? TryGetUdfObj(doc.Lines.UserFields, "U_MNT_COMM"));
                     sumComm += commLine;
 
                     ctx.Lines.Add(new DocumentLineContext

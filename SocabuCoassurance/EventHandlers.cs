@@ -61,7 +61,7 @@ namespace Socabu.Coassurance
 
                 if (!isActionEvent) return;
 
-                using (DiagnosticLogger.Measure("EventHandlers", $"ItemEvent Form={pVal.FormTypeEx} Event={pVal.EventType} Item={pVal.ItemUID} Col={pVal.ColUID} Before={pVal.BeforeAction}", 800))
+                using (DiagnosticLogger.Measure("EventHandlers", $"ItemEvent Form={pVal.FormTypeEx} Event={pVal.EventType} Item={pVal.ItemUID} Col={pVal.ColUID} Before={pVal.BeforeAction}", 800, onlyLogSlow: true))
                 {
                     if (pVal.FormTypeEx == UiConfig.FormOrdr)
                         HandleOrdrEvents(formUID, ref pVal, out bubble);
