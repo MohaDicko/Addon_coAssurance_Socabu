@@ -10,13 +10,13 @@
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Références SAP B1 SDK : adapter le chemin à l'installation (DI API / UI API 64 bits) -->
-    <Reference Include="SAPbobsCOM">
-      <HintPath>C:\Program Files\SAP\SAP Business One DI API\DI API 150\SAPbobsCOM.dll</HintPath>
+    <!-- Références SAP B1 SDK (Interop 64 bits présentes sur le serveur RDP) -->
+    <Reference Include="Interop.SAPbobsCOM">
+      <HintPath>E:\add_on\ProjetSonam\ProjetSonam\obj\x64\Debug\Interop.SAPbobsCOM.dll</HintPath>
       <EmbedInteropTypes>false</EmbedInteropTypes>
     </Reference>
-    <Reference Include="SAPbouiCOM">
-      <HintPath>C:\Program Files\SAP\SAP Business One SDK\Lib\SAPbouiCOM.dll</HintPath>
+    <Reference Include="Interop.SAPbouiCOM">
+      <HintPath>E:\add_on\ProjetSonam\ProjetSonam\obj\x64\Debug\Interop.SAPbouiCOM.dll</HintPath>
       <EmbedInteropTypes>false</EmbedInteropTypes>
     </Reference>
   </ItemGroup>
