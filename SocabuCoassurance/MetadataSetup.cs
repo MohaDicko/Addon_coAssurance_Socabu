@@ -57,7 +57,8 @@ namespace Socabu.Coassurance
 
             // Lignes Coassureurs
             AddTable("SOC_CONV_L", "Convention Coassureurs", BoUTBTableType.bott_DocumentLines);
-            AddField("@SOC_CONV_L", "CODE_COASS", "Code Coassureur", BoFieldTypes.db_Alpha, 15, linkedTable: "OCRD");
+            AddField("@SOC_CONV_L", "CODE_COASS", "Code Coassureur", BoFieldTypes.db_Alpha, 15,
+                linkedSystemObject: UDFLinkedSystemObjectTypesEnum.ulBusinessPartners);
             AddField("@SOC_CONV_L", "COMPAGNIE", "Compagnie", BoFieldTypes.db_Alpha, 100);
             AddField("@SOC_CONV_L", "APERITRICE", "Apéritrice", BoFieldTypes.db_Alpha, 5,
                 validValues: new[] { "NON", "OUI" }, defaultValue: "NON");
@@ -181,7 +182,8 @@ namespace Socabu.Coassurance
             string[] validValues = null,
             string defaultValue = null,
             string linkedTable = null,
-            string linkedUdo = null)
+            string linkedUdo = null,
+            UDFLinkedSystemObjectTypesEnum linkedSystemObject = UDFLinkedSystemObjectTypesEnum.ulNone)
         {
             if (FieldExists(table, name)) return;
             var f = (UserFieldsMD)_co.GetBusinessObject(BoObjectTypes.oUserFields);
@@ -199,6 +201,8 @@ namespace Socabu.Coassurance
                     f.LinkedTable = linkedTable;
                 if (!string.IsNullOrEmpty(linkedUdo))
                     f.LinkedUDO = linkedUdo;
+                if (linkedSystemObject != UDFLinkedSystemObjectTypesEnum.ulNone)
+                    f.LinkedSystemObject = linkedSystemObject;
                 if (validValues != null)
                 {
                     vv = f.ValidValues;
