@@ -298,13 +298,21 @@ namespace Socabu.Coassurance
 
         private void Check(int rc, string context = null)
         {
-            if (rc != 0 && rc != -2035 && rc != -1120)
+            if (rc == 0 || rc == -2035 || rc == -1120) return;
+
+            int errCode = _co.GetLastErrorCode();
+            string errDesc = _co.GetLastErrorDescription();
+            DiagnosticLogger.Error("MetadataSetup", $"Échec {context} : rc={rc}, SAPCode={errCode}, Desc={errDesc}");
+
+            // Si un champ standard (ORDR/OINV/OSCL) renvoie -5002 (ex: déjà présent ou verrouillé par un formulaire ouvert),
+            // on journalise l'anomalie sans bloquer le démarrage de l'add-on.
+            if (rc == -5002 && context != null && context.StartsWith("AddField(", StringComparison.Ordinal))
             {
-                int errCode = _co.GetLastErrorCode();
-                string errDesc = _co.GetLastErrorDescription();
-                DiagnosticLogger.Error("MetadataSetup", $"Échec {context} : rc={rc}, SAPCode={errCode}, Desc={errDesc}");
-                throw new Exception(errDesc);
+                DiagnosticLogger.Warn("MetadataSetup", $"Champ ignoré suite à -5002 : {context}. Vérifiez sa présence dans Zones utilisateur - Gestion.");
+                return;
             }
+
+            throw new Exception(errDesc);
         }
     }
 }
