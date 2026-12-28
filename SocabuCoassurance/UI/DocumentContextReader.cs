@@ -127,18 +127,18 @@ namespace Socabu.Coassurance.UI
             return CoassuranceType.None;
         }
 
-        private static string TryGetUdf(Fields fields, string name, string fallback)
+        private static string TryGetUdf(UserFields userFields, string name, string fallback)
         {
-            object obj = TryGetUdfObj(fields, name);
+            object obj = TryGetUdfObj(userFields, name);
             string s = obj == null ? null : Convert.ToString(obj);
             return string.IsNullOrWhiteSpace(s) ? fallback : s;
         }
 
-        private static object TryGetUdfObj(Fields fields, string name)
+        private static object TryGetUdfObj(UserFields userFields, string name)
         {
             try
             {
-                return fields.Item(name).Value;
+                return userFields.Fields.Item(name).Value;
             }
             catch (Exception ex)
             {
