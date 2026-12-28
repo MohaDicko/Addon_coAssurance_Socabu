@@ -18,7 +18,7 @@ namespace Socabu.Coassurance
                 using (DiagnosticLogger.Measure("Program", "SboGuiApi.Connect", 2000))
                     sboGuiApi.Connect(args.Length > 0 ? args[0] : Environment.GetEnvironmentVariable("SAPBO_CONNECTION"));
 
-                Application app = sboGuiApi.GetApplication(-1);
+                SAPbouiCOM.Application app = sboGuiApi.GetApplication(-1);
 
                 SAPbobsCOM.Company company;
                 using (DiagnosticLogger.Measure("Program", "DiConnection.FromUiApplication", 2000))
