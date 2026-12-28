@@ -137,8 +137,7 @@ namespace Socabu.Coassurance
                     validValues: new[] { "NON", "OUI" }, defaultValue: "NON");
                 AddField(t, "SOC_TYPE", "Type de coassurance", BoFieldTypes.db_Alpha, 20,
                     validValues: new[] { "Acceptée", "Cédée" });
-                AddField(t, "SOC_CONV", "Convention de coassurance", BoFieldTypes.db_Alpha, 20,
-                    linkedUdo: "SOC_CONV");
+                AddField(t, "SOC_CONV", "Convention de coassurance", BoFieldTypes.db_Alpha, 20);
             }
 
             // Traçabilité document -> ORDR de base
