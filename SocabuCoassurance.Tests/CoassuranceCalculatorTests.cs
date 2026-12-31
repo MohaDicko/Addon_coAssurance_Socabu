@@ -225,5 +225,145 @@ namespace SocabuCoassurance.Tests
             conv.DateFin = new DateTime(2026, 5, 1);
             Assert.StartsWith("C04", CoassuranceCalculator.ValidateConvention(conv));
         }
+
+        [Fact]
+        public void ValidateConvention_AllowsSameStartAndEndDate()
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: true);
+            conv.DateDebut = new DateTime(2026, 6, 1);
+            conv.DateFin = new DateTime(2026, 6, 1);
+            Assert.Null(CoassuranceCalculator.ValidateConvention(conv));
+        }
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-10)]
+        [InlineData(105)]
+        public void ValidateConvention_ReturnsError_WhenQuotePartOutOfRange(double qp)
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: true);
+            conv.QuotePartCompagnie = qp;
+            Assert.StartsWith("C02", CoassuranceCalculator.ValidateConvention(conv));
+        }
+
+        [Fact]
+        public void ValidateConvention_ReturnsError_WhenNoCoassureurOrNoAperitriceWhenNonAperitrice()
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: false);
+            conv.Lines[0].IsAperitrice = false;
+            Assert.StartsWith("C05", CoassuranceCalculator.ValidateConvention(conv));
+
+            conv.Lines.Clear();
+            Assert.StartsWith("C03", CoassuranceCalculator.ValidateConvention(conv));
+        }
+
+        [Fact]
+        public void ValidateDocument_ReturnsError_WhenInactiveOrMissingTypeOrZeroAmount()
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: true);
+            var ctx = BuildValidOrdrContext(CoassuranceType.None);
+            Assert.StartsWith("C02", CoassuranceCalculator.ValidateDocumentBeforeCalculation(ctx, conv));
+
+            ctx.TypeCoassurance = CoassuranceType.Cedee;
+            conv.Statut = "Inactif";
+            Assert.StartsWith("C04", CoassuranceCalculator.ValidateDocumentBeforeCalculation(ctx, conv));
+
+            conv.Statut = "Actif";
+            ctx.PrimeTotale = 0;
+            Assert.StartsWith("C05", CoassuranceCalculator.ValidateDocumentBeforeCalculation(ctx, conv));
+        }
+
+        [Fact]
+        public void Calculate_MultipleCoassureurs_Cedee_DistributesAllShares()
+        {
+            var conv = new ConventionHeader
+            {
+                DocEntry = 2,
+                CodeConvention = "CONV-MULTI",
+                NomConvention = "Multi Coassureurs",
+                QuotePartCompagnie = 50.0,
+                IsSocabuAperitrice = true,
+                TauxAperition = 10.0,
+                DateDebut = new DateTime(2026, 1, 1),
+                DateFin = new DateTime(2026, 12, 31),
+                Statut = "Actif",
+                Lines = new List<ConventionLine>
+                {
+                    new ConventionLine { LineId = 1, CodeCoassureur = "COASS-A", QuotePartCoassureur = 30.0 },
+                    new ConventionLine { LineId = 2, CodeCoassureur = "COASS-B", QuotePartCoassureur = 20.0 }
+                }
+            };
+            var ctx = BuildValidOrdrContext(CoassuranceType.Cedee);
+            ctx.NumPolice = null;
+            ctx.PrimeTotale = 2000.0;
+            ctx.TotalCommissionIntermediaire = 200.0;
+
+            var res = CoassuranceCalculator.Calculate(ctx, conv);
+
+            Assert.Equal(1000.0, res.PrimeSocabu);
+            Assert.Equal(100.0, res.CommissionIntermediaireSocabu);
+            Assert.Equal(2, res.CoassureurShares.Count);
+            Assert.Equal(600.0, res.CoassureurShares[0].Prime);
+            Assert.Equal(60.0, res.CoassureurShares[0].CommissionAperition);
+            Assert.Equal(400.0, res.CoassureurShares[1].Prime);
+            Assert.Equal(40.0, res.CoassureurShares[1].CommissionAperition);
+            Assert.Equal(100.0, res.TotalCommissionAperitionSocabu);
+        }
+
+        [Fact]
+        public void Calculate_Acceptee_MultipleCoassureurs_FraisAperitionOnlyOnAperiteur()
+        {
+            var conv = new ConventionHeader
+            {
+                DocEntry = 3,
+                CodeConvention = "CONV-ACC",
+                NomConvention = "Acceptée Multi",
+                QuotePartCompagnie = 40.0,
+                IsSocabuAperitrice = false,
+                TauxAperition = 10.0,
+                DateDebut = new DateTime(2026, 1, 1),
+                DateFin = new DateTime(2026, 12, 31),
+                Statut = "Actif",
+                Lines = new List<ConventionLine>
+                {
+                    new ConventionLine { LineId = 1, CodeCoassureur = "APER-1", IsAperitrice = true, QuotePartCoassureur = 40.0 },
+                    new ConventionLine { LineId = 2, CodeCoassureur = "COASS-2", IsAperitrice = false, QuotePartCoassureur = 20.0 }
+                }
+            };
+            var ctx = BuildValidOrdrContext(CoassuranceType.Acceptee);
+            ctx.NumPolice = null;
+            ctx.PrimeTotale = 400.0; // Part SOCABU = 40% -> base 100% = 1000
+            ctx.TypeAffaire = "Inward-Viaintermediaire";
+            ctx.TotalCommissionIntermediaire = 40.0; // Base 100% = 100
+
+            var res = CoassuranceCalculator.Calculate(ctx, conv);
+
+            Assert.Equal(400.0, res.PrimeSocabu);
+            Assert.Equal(40.0, res.TotalFraisAperitionSocabu);
+            Assert.Equal(400.0, res.CoassureurShares[0].Prime);
+            Assert.Equal(40.0, res.CoassureurShares[0].FraisAperition);
+            Assert.Equal(200.0, res.CoassureurShares[1].Prime);
+            Assert.Equal(0.0, res.CoassureurShares[1].FraisAperition);
+            Assert.Equal(20.0, res.CoassureurShares[1].CommissionIntermediaire);
+        }
+
+        [Fact]
+        public void Calculate_OsclSinistre_Acceptee_ScalesFromSocabuBase()
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: false); // 60% SOCABU, 40% COASS-A
+            var ctx = new CoassuranceDocumentContext
+            {
+                SourceType = SourceDocumentType.OSCL,
+                DocEntry = 51,
+                NumPolice = "POL-2026-01",
+                TypeCoassurance = CoassuranceType.Acceptee,
+                ConventionDocEntry = 1,
+                MontantEstimation = 600.0
+            };
+
+            var res = CoassuranceCalculator.Calculate(ctx, conv);
+            Assert.Equal(600.0, res.SinistreSocabu);
+            Assert.Equal(400.0, res.CoassureurShares[0].Sinistre);
+        }
     }
 }
