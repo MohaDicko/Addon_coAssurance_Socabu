@@ -105,6 +105,34 @@ namespace Socabu.Coassurance
                 return;
             }
 
+            // Contrôle obligatoire à la création/màj d'un ORDR si Affaire en coassurance = OUI
+            if (pVal.EventType == BoEventTypes.et_ITEM_PRESSED && pVal.BeforeAction && pVal.ItemUID == UiConfig.BtnSapOkAdd)
+            {
+                var formAdd = TryGetForm(formUID);
+                if (formAdd != null && (formAdd.Mode == BoFormMode.fm_ADD_MODE || formAdd.Mode == BoFormMode.fm_UPDATE_MODE))
+                {
+                    string coassFlag = GetStringFromDataSource(formAdd, "ORDR", UiConfig.UdfCoass);
+                    if (string.Equals(coassFlag, "OUI", StringComparison.OrdinalIgnoreCase))
+                    {
+                        string typeCoass = GetStringFromDataSource(formAdd, "ORDR", UiConfig.UdfType);
+                        int convEntry = GetIntFromDataSource(formAdd, "ORDR", UiConfig.UdfConv);
+                        if (string.IsNullOrWhiteSpace(typeCoass))
+                        {
+                            ShowError("C02 : Le Type de coassurance (Acceptée / Cédée) est obligatoire lorsque l'affaire est en coassurance.");
+                            bubble = false;
+                            return;
+                        }
+                        if (convEntry <= 0)
+                        {
+                            ShowError("C03 : Une Convention de coassurance valide est obligatoire lorsque l'affaire est en coassurance.");
+                            bubble = false;
+                            return;
+                        }
+                    }
+                }
+                return;
+            }
+
             if (pVal.EventType != BoEventTypes.et_ITEM_PRESSED || !pVal.BeforeAction) return;
             if (pVal.ItemUID != UiConfig.BtnOrdrFinalize) return;
 
@@ -319,6 +347,17 @@ namespace Socabu.Coassurance
 
         private static ConventionHeader ReadConventionFromForm(Form form)
         {
+            // Forcer le vidage de la matrice vers le DBDataSource avant lecture (indispensable en BeforeAction)
+            for (int idx = 0; idx < form.Items.Count; idx++)
+            {
+                var item = form.Items.Item(idx);
+                if (item.Type == BoFormItemTypes.it_MATRIX)
+                {
+                    try { ((Matrix)item.Specific).FlushToDataSource(); }
+                    catch { /* Ignorer si matrice en lecture seule */ }
+                }
+            }
+
             var dsH = form.DataSources.DBDataSources.Item("@SOC_CONV");
             var dsL = form.DataSources.DBDataSources.Item("@SOC_CONV_L");
 
@@ -334,8 +373,9 @@ namespace Socabu.Coassurance
                 QuotePartCompagnie = qpComp,
                 IsSocabuAperitrice = string.Equals(dsH.GetValue("U_APERITRICE", 0)?.Trim(), "OUI", StringComparison.OrdinalIgnoreCase),
                 TauxAperition = tauxAper,
-                Statut = dsH.GetValue("U_STATUT", 0)?.Trim(),
-                NumPolice = dsH.GetValue("U_NUM_POLICE", 0)?.Trim()
+                DateDebut = ParseSapDate(dsH.GetValue("U_DATE_DEB", 0)),
+                DateFin = ParseSapDate(dsH.GetValue("U_DATE_FIN", 0)),
+                Statut = dsH.GetValue("U_STATUT", 0)?.Trim()
             };
 
             for (int i = 0; i < dsL.Size; i++)
@@ -390,6 +430,15 @@ namespace Socabu.Coassurance
             {
                 return null;
             }
+        }
+
+        private static DateTime? ParseSapDate(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return null;
+            string s = raw.Trim();
+            if (DateTime.TryParseExact(s, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dt))
+                return dt;
+            return DateTime.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt) ? dt : (DateTime?)null;
         }
 
         private static double ParseDouble(string raw)

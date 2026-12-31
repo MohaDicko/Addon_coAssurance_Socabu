@@ -49,11 +49,6 @@ namespace Socabu.Coassurance
             AddField("@SOC_CONV", "DATE_FIN", "Date de Fin", BoFieldTypes.db_Date, 10);
             AddField("@SOC_CONV", "STATUT", "Statut", BoFieldTypes.db_Alpha, 20,
                 validValues: new[] { "Actif", "Inactif", "Interrompu" }, defaultValue: "Actif");
-            AddField("@SOC_CONV", "NUM_POLICE", "N° Police", BoFieldTypes.db_Alpha, 50);
-            AddField("@SOC_CONV", "MNT_PRIME_SOC", "Quote-part prime SOCABU", BoFieldTypes.db_Float, 19, BoFldSubTypes.st_Sum);
-            AddField("@SOC_CONV", "MNT_APER_SOC", "Frais/Comm apérition SOCABU", BoFieldTypes.db_Float, 19, BoFldSubTypes.st_Sum);
-            AddField("@SOC_CONV", "MNT_SIN_SOC", "Quote-part sinistre SOCABU", BoFieldTypes.db_Float, 19, BoFldSubTypes.st_Sum);
-            AddField("@SOC_CONV", "COMM_INT_SOC", "Commission intermédiaire SOCABU", BoFieldTypes.db_Float, 19, BoFldSubTypes.st_Sum);
 
             // Lignes Coassureurs
             AddTable("SOC_CONV_L", "Convention Coassureurs", BoUTBTableType.bott_DocumentLines);
@@ -76,7 +71,7 @@ namespace Socabu.Coassurance
             AddField("@SOC_CONV_L", "SIN_COASS", "Montant Sinistre Coassureur", BoFieldTypes.db_Float, 19, BoFldSubTypes.st_Sum);
 
             RegisterUdo("SOC_CONV", "Convention de Coassurance", BoUDOObjType.boud_Document, "SOC_CONV", "SOC_CONV_L",
-                new[] { "DocEntry", "DocNum", "U_CODE_CONV", "U_NOM_CONV", "U_NUM_POLICE", "U_STATUT" });
+                new[] { "DocEntry", "DocNum", "U_CODE_CONV", "U_NOM_CONV", "U_STATUT" }, manageSeries: false);
         }
 
         private void SetupAccountingRulesMetadata()
@@ -111,7 +106,7 @@ namespace Socabu.Coassurance
                 validValues: new[] { "N", "O" }, defaultValue: "N");
 
             RegisterUdo("SOC_REG_COMPTA", "Règles Comptables Coassurance", BoUDOObjType.boud_Document, "SOC_REG_COMPTA", "SOC_REG_COMPTA_L",
-                new[] { "DocEntry", "U_TYPE_REGLE", "U_APERITRICE", "U_ACTIF" });
+                new[] { "DocEntry", "U_TYPE_REGLE", "U_APERITRICE", "U_ACTIF" }, manageSeries: false);
         }
 
         private void SetupTraceabilityTable()
@@ -217,7 +212,7 @@ namespace Socabu.Coassurance
             }
         }
 
-        private void RegisterUdo(string code, string name, BoUDOObjType type, string mainTable, string childTable, IEnumerable<string> findColumns)
+        private void RegisterUdo(string code, string name, BoUDOObjType type, string mainTable, string childTable, IEnumerable<string> findColumns, bool manageSeries = false)
         {
             var udo = (UserObjectsMD)_co.GetBusinessObject(BoObjectTypes.oUserObjectsMD);
             try
@@ -232,7 +227,7 @@ namespace Socabu.Coassurance
                 udo.CanDelete = BoYesNoEnum.tYES;
                 udo.CanFind = BoYesNoEnum.tYES;
                 udo.CanLog = BoYesNoEnum.tYES;
-                udo.ManageSeries = BoYesNoEnum.tYES;
+                udo.ManageSeries = manageSeries ? BoYesNoEnum.tYES : BoYesNoEnum.tNO;
 
                 if (!string.IsNullOrEmpty(childTable))
                 {

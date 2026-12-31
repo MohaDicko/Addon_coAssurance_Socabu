@@ -18,6 +18,8 @@ namespace SocabuCoassurance.Tests
                 QuotePartCompagnie = 60.0,
                 IsSocabuAperitrice = isSocabuAperitrice,
                 TauxAperition = 10.0,
+                DateDebut = new DateTime(2026, 1, 1),
+                DateFin = new DateTime(2026, 12, 31),
                 Statut = "Actif",
                 NumPolice = "POL-2026-01",
                 Lines = new List<ConventionLine>
@@ -199,6 +201,29 @@ namespace SocabuCoassurance.Tests
             string err = CoassuranceCalculator.ValidateDocumentBeforeCalculation(ctx, conv);
             Assert.NotNull(err);
             Assert.StartsWith("C04", err);
+        }
+
+        [Fact]
+        public void ValidateConvention_ReturnsError_WhenNomConventionMissing()
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: true);
+            conv.NomConvention = " ";
+
+            string err = CoassuranceCalculator.ValidateConvention(conv);
+            Assert.NotNull(err);
+            Assert.StartsWith("C01", err);
+        }
+
+        [Fact]
+        public void ValidateConvention_ReturnsError_WhenDatesMissingOrInverted()
+        {
+            var conv = BuildValidConvention(isSocabuAperitrice: true);
+            conv.DateFin = null;
+            Assert.StartsWith("C04", CoassuranceCalculator.ValidateConvention(conv));
+
+            conv.DateDebut = new DateTime(2026, 6, 1);
+            conv.DateFin = new DateTime(2026, 5, 1);
+            Assert.StartsWith("C04", CoassuranceCalculator.ValidateConvention(conv));
         }
     }
 }

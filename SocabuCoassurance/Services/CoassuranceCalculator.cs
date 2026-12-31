@@ -17,6 +17,12 @@ namespace Socabu.Coassurance.Services
                 return "La convention de coassurance est introuvable.";
             if (string.IsNullOrWhiteSpace(conv.CodeConvention))
                 return "C01 : Le N° / Code Convention est obligatoire.";
+            if (string.IsNullOrWhiteSpace(conv.NomConvention))
+                return "C01 : Le Nom de la Convention est obligatoire.";
+            if (!conv.DateDebut.HasValue || !conv.DateFin.HasValue)
+                return "C04 : Les dates de début et de fin de la Convention sont obligatoires.";
+            if (conv.DateFin.Value.Date < conv.DateDebut.Value.Date)
+                return "C04 : La date de fin ne peut pas être antérieure à la date de début.";
             if (conv.QuotePartCompagnie <= 0 || conv.QuotePartCompagnie > 100)
                 return "C02 : La quote-part SOCABU doit être comprise entre 0 % et 100 %.";
 

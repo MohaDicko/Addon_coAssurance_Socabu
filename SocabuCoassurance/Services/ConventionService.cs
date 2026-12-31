@@ -23,8 +23,7 @@ namespace Socabu.Coassurance.Services
             string sqlH = $@"
                 SELECT ""DocEntry"", ""DocNum"", ""U_CODE_CONV"", ""U_NOM_CONV"", ""U_QP_COMP"",
                        ""U_APERITRICE"", ""U_TAUX_APER"", ""U_DATE_DEB"", ""U_DATE_FIN"",
-                       ""U_STATUT"", ""U_NUM_POLICE"", ""U_MNT_PRIME_SOC"", ""U_MNT_APER_SOC"",
-                       ""U_MNT_SIN_SOC"", ""U_COMM_INT_SOC""
+                       ""U_STATUT""
                 FROM ""@SOC_CONV""
                 WHERE ""DocEntry"" = {docEntry}";
 
@@ -43,12 +42,7 @@ namespace Socabu.Coassurance.Services
                     TauxAperition = Convert.ToDouble(rsH.Fields.Item("U_TAUX_APER").Value),
                     DateDebut = ToNullableDate(rsH.Fields.Item("U_DATE_DEB").Value),
                     DateFin = ToNullableDate(rsH.Fields.Item("U_DATE_FIN").Value),
-                    Statut = Convert.ToString(rsH.Fields.Item("U_STATUT").Value),
-                    NumPolice = Convert.ToString(rsH.Fields.Item("U_NUM_POLICE").Value),
-                    MontantPrimeSocabu = Convert.ToDouble(rsH.Fields.Item("U_MNT_PRIME_SOC").Value),
-                    MontantFraisAperitionSocabu = Convert.ToDouble(rsH.Fields.Item("U_MNT_APER_SOC").Value),
-                    MontantSinistreSocabu = Convert.ToDouble(rsH.Fields.Item("U_MNT_SIN_SOC").Value),
-                    CommissionIntermediaireSocabu = Convert.ToDouble(rsH.Fields.Item("U_COMM_INT_SOC").Value)
+                    Statut = Convert.ToString(rsH.Fields.Item("U_STATUT").Value)
                 };
             }
             finally
@@ -141,29 +135,6 @@ namespace Socabu.Coassurance.Services
                 var data = genSvc.GetByParams(p);
 
                 double sign = ctx.IsCancellation ? -1.0 : 1.0;
-
-                if (!string.IsNullOrWhiteSpace(ctx.NumPolice))
-                    data.SetProperty("U_NUM_POLICE", ctx.NumPolice.Trim());
-
-                if (ctx.SourceType == SourceDocumentType.OSCL)
-                {
-                    double curSin = ToDouble(data.GetProperty("U_MNT_SIN_SOC"));
-                    data.SetProperty("U_MNT_SIN_SOC", CoassuranceCalculator.Round(curSin + sign * calc.SinistreSocabu));
-                }
-                else
-                {
-                    double aperSoc = conv.IsSocabuAperitrice
-                        ? calc.TotalCommissionAperitionSocabu
-                        : calc.TotalFraisAperitionSocabu;
-
-                    double curPrime = ToDouble(data.GetProperty("U_MNT_PRIME_SOC"));
-                    double curAper = ToDouble(data.GetProperty("U_MNT_APER_SOC"));
-                    double curComm = ToDouble(data.GetProperty("U_COMM_INT_SOC"));
-
-                    data.SetProperty("U_MNT_PRIME_SOC", CoassuranceCalculator.Round(curPrime + sign * calc.PrimeSocabu));
-                    data.SetProperty("U_MNT_APER_SOC", CoassuranceCalculator.Round(curAper + sign * aperSoc));
-                    data.SetProperty("U_COMM_INT_SOC", CoassuranceCalculator.Round(curComm + sign * calc.CommissionIntermediaireSocabu));
-                }
 
                 var children = data.Child("SOC_CONV_L");
                 for (int i = 0; i < children.Count; i++)
