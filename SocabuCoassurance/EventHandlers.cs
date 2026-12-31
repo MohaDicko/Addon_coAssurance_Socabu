@@ -48,16 +48,25 @@ namespace Socabu.Coassurance
             bubble = true;
             try
             {
+                bool isOrdrUdfForm = pVal.FormTypeEx == "-" + UiConfig.FormOrdr;
                 bool isTrackedForm = pVal.FormTypeEx == UiConfig.FormOrdr ||
+                                     isOrdrUdfForm ||
                                      pVal.FormTypeEx == UiConfig.FormClaimEstimations ||
                                      pVal.FormTypeEx == UiConfig.FormEmissionPeriodique ||
                                      pVal.FormTypeEx == UiConfig.FormConvention;
 
                 if (!isTrackedForm) return;
 
+                if (isOrdrUdfForm)
+                {
+                    HandleOrdrUdfFormEvents(formUID, ref pVal, out bubble);
+                    return;
+                }
+
                 bool isActionEvent = pVal.EventType == BoEventTypes.et_ITEM_PRESSED ||
                                      pVal.EventType == BoEventTypes.et_VALIDATE ||
-                                     pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST;
+                                     pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST ||
+                                     pVal.EventType == BoEventTypes.et_FORM_LOAD;
 
                 if (!isActionEvent) return;
 
@@ -79,6 +88,89 @@ namespace Socabu.Coassurance
                 DiagnosticLogger.Error("EventHandlers", $"Erreur OnItemEvent Form={pVal.FormTypeEx} Item={pVal.ItemUID} Event={pVal.EventType}", ex);
                 _app.StatusBar.SetText("Coassurance : " + ex.Message,
                     BoMessageTime.bmt_Long, BoStatusBarMessageType.smt_Error);
+            }
+        }
+
+        private void HandleOrdrUdfFormEvents(string formUID, ref ItemEvent pVal, out bool bubble)
+        {
+            bubble = true;
+            if (pVal.EventType == BoEventTypes.et_FORM_LOAD && !pVal.BeforeAction)
+            {
+                var udfForm = TryGetForm(formUID);
+                if (udfForm != null) AttachConventionCfl(udfForm);
+                return;
+            }
+
+            if (pVal.EventType == BoEventTypes.et_CHOOSE_FROM_LIST && !pVal.BeforeAction && pVal.ItemUID == UiConfig.UdfConv)
+            {
+                var cflEvent = (IChooseFromListEvent)pVal;
+                var dt = cflEvent.SelectedObjects;
+                if (dt == null || dt.Rows.Count == 0) return;
+
+                string docEntryStr = Convert.ToString(dt.GetValue("DocEntry", 0))?.Trim();
+                if (!int.TryParse(docEntryStr, out int convDocEntry) || convDocEntry <= 0) return;
+
+                var udfForm = TryGetForm(formUID);
+                if (udfForm != null)
+                {
+                    SetFormField(udfForm, UiConfig.UdfConv, docEntryStr);
+                    var conv = _convSvc.GetByDocEntry(convDocEntry);
+                    if (conv != null)
+                    {
+                        SetFormField(udfForm, UiConfig.UdfCoass, "OUI");
+                        SetFormField(udfForm, UiConfig.UdfType, conv.IsSocabuAperitrice ? "Cédée" : "Acceptée");
+                    }
+                }
+                return;
+            }
+
+            if (pVal.EventType == BoEventTypes.et_VALIDATE && !pVal.BeforeAction && pVal.ItemUID == UiConfig.UdfConv)
+            {
+                var udfForm = TryGetForm(formUID);
+                if (udfForm == null) return;
+                string raw = GetFormField(udfForm, UiConfig.UdfConv);
+                if (int.TryParse(raw, out int convDocEntry) && convDocEntry > 0)
+                {
+                    var conv = _convSvc.GetByDocEntry(convDocEntry);
+                    if (conv != null)
+                    {
+                        SetFormField(udfForm, UiConfig.UdfCoass, "OUI");
+                        SetFormField(udfForm, UiConfig.UdfType, conv.IsSocabuAperitrice ? "Cédée" : "Acceptée");
+                    }
+                }
+            }
+        }
+
+        private void AttachConventionCfl(Form form)
+        {
+            try
+            {
+                var item = form.Items.Item(UiConfig.UdfConv);
+                if (item.Type != BoFormItemTypes.it_EDIT) return;
+
+                var cfls = form.ChooseFromLists;
+                bool exists = false;
+                for (int i = 0; i < cfls.Count; i++)
+                {
+                    if (cfls.Item(i).UniqueID == "CFL_CONV") { exists = true; break; }
+                }
+
+                if (!exists)
+                {
+                    var cflParams = (ChooseFromListCreationParams)_app.CreateObject(BoCreatableObjectType.cot_ChooseFromListCreationParams);
+                    cflParams.MultiSelection = false;
+                    cflParams.ObjectType = "SOC_CONV";
+                    cflParams.UniqueID = "CFL_CONV";
+                    cfls.Add(cflParams);
+                }
+
+                var edit = (EditText)item.Specific;
+                edit.ChooseFromListUID = "CFL_CONV";
+                edit.ChooseFromListAlias = "DocEntry";
+            }
+            catch (Exception ex)
+            {
+                DiagnosticLogger.Warn("EventHandlers", $"Impossible d'attacher le CFL SOC_CONV sur {form.TypeEx}.{UiConfig.UdfConv} : {ex.Message}");
             }
         }
 
@@ -461,6 +553,18 @@ namespace Socabu.Coassurance
                 // Ignorer si la source de données n'est pas exposée sur ce formulaire
             }
             SetFormField(form, field, value);
+        }
+
+        private static string GetFormField(Form form, string itemUid)
+        {
+            try
+            {
+                return ((EditText)form.Items.Item(itemUid).Specific).Value?.Trim();
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         private static void SetFormField(Form form, string itemUid, string value)

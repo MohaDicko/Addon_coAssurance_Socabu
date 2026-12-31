@@ -32,9 +32,7 @@ namespace Socabu.Coassurance
 
                 new MetadataSetup(company, app).Run();
 
-                using (DiagnosticLogger.Measure("Program", "AccountingRulesSeeder.SeedIfEmpty", 2000))
-                    new Data.AccountingRulesSeeder(company).SeedIfEmpty();
-
+                // Les règles comptables (@SOC_REG_COMPTA) sont paramétrées directement dans SAP B1 par les consultants.
                 var handler = new EventHandlers(app, company);
                 handler.Register();
 
